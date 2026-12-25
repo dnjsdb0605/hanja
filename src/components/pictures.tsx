@@ -13,6 +13,14 @@ const chick = (x: number, y: number) => (
   </g>
 );
 
+/** 징검돌 */
+const stone = (x: number, y: number, r: number) => (
+  <g key={y} transform={`translate(${x} ${y})`}>
+    <path d={`M${-r} 1Q${-r} -9 ${-r * 0.6} -10H${r * 0.55}Q${r} -9 ${r} 1Q${r} 9 ${r * 0.6} 10H${-r * 0.6}Q${-r} 9 ${-r} 1Z`} fill="#A9A294" />
+    <path d={`M${-r * 0.6} -4H${-r * 0.1}M${r * 0.2} 4H${r * 0.55}`} stroke="#DAD4C6" strokeWidth="2.500" />
+  </g>
+);
+
 export const PICTURES: Record<string, ReactNode> = {
   // 1폭
   日: (
@@ -211,6 +219,75 @@ export const PICTURES: Record<string, ReactNode> = {
       <path d="M50 70C40 74 30 70 24 58C36 54 48 58 50 70ZM50 70C60 74 70 70 76 58C64 54 52 58 50 70Z" fill="#8CC9A6" />
       <path d="M50 26C43 20 44 10 50 4C56 10 57 20 50 26Z" fill="#8CC9A6" />
       <path d="M46 40Q36 28 22 24M54 40Q64 28 78 24" fill="none" stroke="#2E6B54" />
+    </>
+  ),
+  // 3폭: 그림 속 물건을 세면 그 수가 돼요
+  一: <>{stone(50, 50, 44)}</>,
+  二: <>{stone(50, 32, 28)}{stone(50, 69, 44)}</>,
+  三: <>{stone(50, 20, 26)}{stone(50, 49, 23)}{stone(50, 79, 44)}</>,
+  四: (
+    <>
+      <path d="M16 22H84V80H16Z" fill="#BFE1EC" />
+      <path d="M40 58q0-8 8-8q4-8 12-3q9 0 8 8q-3 6-28 3z" fill="#fff" stroke="none" />
+      <path d="M17 23H42Q39 48 23 60Q22 70 25 79H17ZM83 23H58Q61 48 77 60Q78 70 75 79H83Z" fill="#E9B43C" />
+      <path d="M26 24Q26 42 20 56M34 24Q33 42 24 54M74 24Q74 42 80 56M66 24Q67 42 76 54" fill="none" stroke="#B9822A" />
+      <path d="M16 22H84V80H16Z" fill="none" stroke="#7A4A2A" strokeWidth="7" />
+      {[[16, 22], [84, 22], [16, 80], [84, 80]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="7" fill="#D8432B" />)}
+    </>
+  ),
+  五: (
+    <>
+      <path d="M47 14L38 88M73 50L67 88" stroke="#9A4B33" strokeWidth="6" />
+      <path d="M18 14H82M22 50H75M6 90H94" stroke="#B9793F" strokeWidth="7" />
+      {[[31, 37], [61, 37], [22, 77], [52, 77], [82, 77]].map(([x, y]) => (
+        <g key={`${x}${y}`} transform={`translate(${x} ${y})`}>
+          <ellipse rx="10" ry="9" fill="#E4822E" /><path d="M-6-8Q0-4 6-8Q3-12 0-11Q-3-12-6-8Z" fill="#4E9A7B" strokeWidth="1.500" />
+        </g>
+      ))}
+    </>
+  ),
+  六: (
+    <>
+      <path d="M33 46L15 92M67 46L85 92" stroke="#7A4A2A" strokeWidth="7" />
+      <path d="M50 4V16" stroke="#7A4A2A" strokeWidth="6" />
+      <path d="M50 12Q74 24 95 45Q50 50 5 45Q26 24 50 12Z" fill="#E3BD6B" />
+      <path d="M50 18V40M38 24L28 41M62 24L72 41" stroke="#A97F35" />
+      {[[50, 63], [42, 75], [58, 75], [34, 87], [50, 87], [66, 87]].map(([x, y]) => (
+        <g key={`${x}${y}`} transform={`translate(${x} ${y})`}>
+          <circle r="7.500" fill="#4E9A7B" /><path d="M-3-6Q-5 0-3 6M3-6Q5 0 3 6" fill="none" stroke="#1F4D3B" />
+        </g>
+      ))}
+    </>
+  ),
+  七: (
+    <>
+      <path d="M12 2H88Q98 2 98 12V88Q98 98 88 98H12Q2 98 2 88V12Q2 2 12 2Z" fill="#22496B" />
+      <path d="M10 52Q12 44 22 46Q30 38 42 42Q52 34 64 39Q78 30 90 36Q92 44 80 45Q64 50 48 50Q26 58 10 52Z" fill="#5C7F9C" stroke="none" />
+      <path d="M36 12L40 29L42 46L44 66L56 83L81 79L75 60L44 66" fill="none" stroke="#FFF6D8" strokeWidth="1.500" strokeDasharray="3 3" />
+      {[[36, 12], [40, 29], [42, 46], [44, 66], [56, 83], [81, 79], [75, 60]].map(([x, y]) => <path key={`${x}${y}`} transform={`translate(${x} ${y})`} d="M0-8L2.400-2.500L8-2L3.600 1.800L5 7.500L0 4.400L-5 7.500L-3.600 1.800L-8-2L-2.400-2.500Z" fill="#F5C93B" stroke="none" />)}
+    </>
+  ),
+  八: (
+    <>
+      <path d="M38 42Q30 64 9 72M42 46Q36 74 19 86M46 48Q44 80 33 93M49 48Q50 80 45 95M62 42Q70 64 91 72M58 46Q64 74 81 86M54 48Q56 80 67 93M51 48Q50 80 55 95" fill="none" stroke="#C8472A" strokeWidth="7" />
+      <path d="M50 4C70 4 76 18 73 30Q70 40 66 48Q50 56 34 48Q30 40 27 30C24 18 30 4 50 4Z" fill="#E4572E" />
+      <circle cx="42" cy="30" r="5.500" fill="#fff" /><circle cx="58" cy="30" r="5.500" fill="#fff" /><circle cx="43" cy="31" r="2.500" fill={INK} stroke="none" /><circle cx="57" cy="31" r="2.500" fill={INK} stroke="none" />
+      <ellipse cx="50" cy="42" rx="4" ry="3.500" fill="#F5C93B" />
+    </>
+  ),
+  九: (
+    <>
+      <path d="M42 4Q42 60 7 94" fill="none" stroke="#7A4A2A" strokeWidth="7" />
+      <path d="M41 14Q54 4 66 10Q56 22 41 14ZM24 74Q22 58 10 56Q8 70 24 74Z" fill="#4E9A7B" />
+      {[[12, 40], [28, 37], [45, 34], [55, 40], [54, 57], [56, 73], [68, 84], [84, 79]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="9.500" fill={i % 2 ? '#8CC9A6' : '#B9D66B'} />)}
+      <path d="M83 52L79 43M90 52L93 43" /><circle cx="87" cy="61" r="11" fill="#F5C93B" />
+      <path d="M83 59v2M91 59v2M84 66q3 2.500 6 0" fill="none" strokeWidth="2" />
+    </>
+  ),
+  十: (
+    <>
+      <path d="M5 46H95M50 5V95" stroke="#7A4A2A" strokeWidth="5" />
+      {[[12, 46], [24, 46], [36, 46], [64, 46], [76, 46], [88, 46], [50, 17], [50, 30], [50, 64], [50, 78]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6.500" fill={['#D8432B', '#F5C93B', '#4E9A7B', '#5FA3BF'][i % 4]} />)}
     </>
   ),
 };

@@ -1,44 +1,6 @@
 // 2폭 그림. 초가집 마당에 식구들이 하나씩 돌아와요. 집과 마당은 바탕이라 첫 도장을 찍으면 색이 살아나요.
 import type { Piece } from './piece.ts';
-
-const SKIN = '#F2C9A2';
-const INK = '#22252A';
-
-/** 두 점을 잇는 도톰한 막대 (팔, 자루). 흐린 선일 때도 모양이 보여요. */
-const limb = (x1: number, y1: number, x2: number, y2: number, w: number, fill: string) => {
-  const len = Math.hypot(x2 - x1, y2 - y1) + w;
-  return <rect x={-w / 2} y={-w / 2} width={len} height={w} rx={w / 2} fill={fill} transform={`translate(${x1} ${y1}) rotate(${(Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI})`} />;
-};
-const hand = (x: number, y: number) => <circle className="d" cx={x} cy={y} r="8" fill={SKIN} />;
-
-/** 머리. 발밑이 (0, 0)이고 고개는 (x, y)에 있어요. */
-const head = (x: number, y: number, hair: string) => (
-  <g transform={`translate(${x} ${y})`}>
-    <circle r="22" fill={SKIN} />
-    <path className="d" d={hair} fill={INK} />
-    <path className="d" d="M-8 0v3M8 0v3M-6 10q6 5 12 0" fill="none" strokeWidth="3.500" />
-  </g>
-);
-const SHORT = 'M-22-1Q-23-23 0-23T22-1Q12-13 0-14T-22-1Z';
-const PARTED = 'M-22 0Q-24-24 0-24T22 0Q12-6 0-17Q-12-6-22 0Z';
-const TOPKNOT = 'M-22-1Q-23-23-6-23Q-8-34 0-34T6-23Q23-23 22-1Q0-16-22-1Z';
-
-const Man = ({ coat, pants }: { coat: string; pants: string }) => (
-  <>
-    <path d="M-24-62L-29-6H-5L0-38L5-6H29L24-62Z" fill={pants} />
-    <path d="M-25-106Q0-116 25-106L31-54H-31Z" fill={coat} />
-    <path className="d" d="M-9-109L3-92L11-109M3-92L-4-70" fill="none" stroke="#F6EEDC" strokeWidth="5" />
-    <path className="d" d="M-34-3h26M8-3h26" stroke={INK} strokeWidth="9" />
-  </>
-);
-const Woman = ({ coat, skirt }: { coat: string; skirt: string }) => (
-  <>
-    <path d="M-22-82C-30-52-44-24-47-5Q0 5 47-5C44-24 30-52 22-82Z" fill={skirt} />
-    <path className="d" d="M-12-74Q-17-36-22-6M12-74Q17-36 22-6" fill="none" strokeWidth="2" />
-    <path d="M-23-106Q0-116 23-106L27-74H-27Z" fill={coat} />
-    <path className="d" d="M-9-109L2-94L10-109M2-94L8-66" fill="none" stroke="#F6EEDC" strokeWidth="5" />
-  </>
-);
+import { INK, Man, PARTED, SHORT, SKIN, TOPKNOT, Woman, hand, head, limb } from './people.tsx';
 
 const bamboo = (x: number, top: number, lean: number) => (
   <g key={x}>

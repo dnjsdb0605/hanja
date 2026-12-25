@@ -5,11 +5,13 @@ import { GlyphPaths } from './Glyph.tsx';
 import type { Piece } from './paintings/piece.ts';
 import { ONE } from './paintings/1.tsx';
 import { HOUSE, TWO } from './paintings/2.tsx';
+import { STREAM, THREE } from './paintings/3.tsx';
 
 /** base는 글자가 아닌 바탕 그림이에요. 그 폭의 첫 도장을 찍으면 색이 살아나요. */
 export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   1: { pieces: ONE },
   2: { base: HOUSE, pieces: TWO },
+  3: { base: STREAM, pieces: THREE },
 };
 
 interface Props {
