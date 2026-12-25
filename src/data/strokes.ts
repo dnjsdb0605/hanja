@@ -12,11 +12,15 @@ import eight from './strokes/8.json' with { type: 'json' };
 import nine from './strokes/9.json' with { type: 'json' };
 import ten from './strokes/10.json' with { type: 'json' };
 import eleven from './strokes/11.json' with { type: 'json' };
+import twelve from './strokes/12.json' with { type: 'json' };
+import thirteen from './strokes/13.json' with { type: 'json' };
+import fourteen from './strokes/14.json' with { type: 'json' };
+import fifteen from './strokes/15.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven } as Record<string, Raw>;
+const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */
