@@ -4,11 +4,12 @@
 import one from './strokes/1.json' with { type: 'json' };
 import two from './strokes/2.json' with { type: 'json' };
 import three from './strokes/3.json' with { type: 'json' };
+import four from './strokes/4.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three } as Record<string, Raw>;
+const RAW = { ...one, ...two, ...three, ...four } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */

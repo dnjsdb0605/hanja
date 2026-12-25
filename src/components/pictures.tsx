@@ -13,6 +13,14 @@ const chick = (x: number, y: number) => (
   </g>
 );
 
+/** 테두리가 있는 도톰한 줄 (팔, 다리, 자루) */
+const tube = (d: string, w: number, fill: string) => (
+  <g fill="none">
+    <path d={d} strokeWidth={w + 5} />
+    <path d={d} stroke={fill} strokeWidth={w} />
+  </g>
+);
+
 /** 징검돌 */
 const stone = (x: number, y: number, r: number) => (
   <g key={y} transform={`translate(${x} ${y})`}>
@@ -288,6 +296,109 @@ export const PICTURES: Record<string, ReactNode> = {
     <>
       <path d="M5 46H95M50 5V95" stroke="#7A4A2A" strokeWidth="5" />
       {[[12, 46], [24, 46], [36, 46], [64, 46], [76, 46], [88, 46], [50, 17], [50, 30], [50, 64], [50, 78]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="6.500" fill={['#D8432B', '#F5C93B', '#4E9A7B', '#5FA3BF'][i % 4]} />)}
+    </>
+  ),
+  // 4폭
+  東: (
+    <>
+      <circle cx="50" cy="43" r="25" fill="#E4572E" />
+      {tube('M48 60Q38 76 14 84M52 60Q62 76 86 84', 5, '#7A4A2A')}{tube('M50 7V94', 6, '#7A4A2A')}{tube('M31 18H69', 4, '#7A4A2A')}
+      <path d="M50 2Q60 4 60 12H40Q40 4 50 2ZM16 20Q18 8 28 12Q38 10 38 20Q28 26 16 20ZM62 20Q62 10 72 12Q82 8 84 20Q72 26 62 20ZM2 88Q2 76 13 76Q19 66 30 70Q42 72 38 82Q24 94 2 88ZM98 88Q98 76 87 76Q81 66 70 70Q58 72 62 82Q76 94 98 88Z" fill="#4E9A7B" />
+    </>
+  ),
+  西: (
+    <>
+      {tube('M43 32L42 48M57 32L58 48', 3, '#E9B43C')}
+      <path d="M40 18Q24 4 8 10Q18 28 40 28ZM60 18Q76 4 92 10Q82 28 60 28Z" fill="#8CC4DA" />
+      <ellipse cx="50" cy="22" rx="14" ry="15" fill="#5FA3BF" />
+      <path d="M46 20L50 27L54 20Z" fill="#E9B43C" /><circle cx="44" cy="15" r="2" fill={INK} stroke="none" /><circle cx="56" cy="15" r="2" fill={INK} stroke="none" />
+      <path d="M10 46Q50 38 90 46Q88 70 70 84Q50 90 30 84Q12 70 10 46Z" fill="#B9793F" />
+      <path d="M20 54L44 62M40 50L70 58M62 66L82 54M26 68L52 76M54 74L74 70M36 82L58 80" stroke="#E3BD6B" />
+    </>
+  ),
+  南: (
+    <>
+      <path d="M14 92V48Q50 26 86 48V92Z" fill="#FFF1C4" />
+      <path d="M50 37V92M14 70H86" stroke="#E3CF92" />
+      <path d="M48 60Q30 60 30 42Q46 44 50 58Q54 44 70 42Q70 60 52 60ZM50 72Q34 74 24 62Q42 56 50 70Q58 56 76 62Q66 74 50 72Z" fill="#8CC9A6" />
+      <path d="M50 82Q34 86 22 76Q40 68 50 80Q60 68 78 76Q66 86 50 82Z" fill="#4E9A7B" />
+      <path d="M50 56V86" stroke="#2E6B54" strokeWidth="4" /><path d="M39 83H61L58 95H42Z" fill="#D8432B" />
+      <path d="M14 94V48Q50 26 86 48V94" fill="none" stroke="#7A4A2A" strokeWidth="7" />
+      {tube('M50 5V34', 3, '#E9B43C')}<path d="M30 18L42 12V24ZM42 15H66V21H42ZM64 11H74V25H64Z" fill="#E9B43C" />
+    </>
+  ),
+  北: (
+    <>
+      {tube('M38 72Q28 62 22 74L14 88M62 72Q72 62 78 74L86 88', 9, '#2F6F8F')}
+      <path d="M48 36Q28 32 28 52L30 82H48Z" fill="#F5C93B" /><path d="M52 36Q72 32 72 52L70 82H52Z" fill="#D98BA0" />
+      {tube('M37 46Q26 54 15 46', 7, '#F5C93B')}{tube('M63 46Q74 54 85 46', 7, '#D98BA0')}
+      <circle cx="13" cy="45" r="4.500" fill="#F2C9A2" /><circle cx="87" cy="45" r="4.500" fill="#F2C9A2" />
+      <circle cx="34" cy="22" r="14" fill="#F2C9A2" /><circle cx="66" cy="22" r="14" fill="#F2C9A2" />
+      <path d="M26 10Q46 0 49 20Q50 32 42 35Q44 18 26 10ZM74 10Q54 0 51 20Q50 32 58 35Q56 18 74 10Z" fill={INK} />
+      <path d="M27 21v2M73 21v2M24 28q4 3 7 1M76 28q-4 3-7 1" fill="none" />
+    </>
+  ),
+  中: (
+    <>
+      {tube('M50 5V88', 5, '#7A4A2A')}
+      <path d="M53 8H88L80 16L88 24H53Z" fill="#F5C93B" />
+      <path d="M22 34Q50 26 78 34V60Q50 68 22 60Z" fill="#D8432B" />
+      <path d="M36 32V63M64 32V63" stroke="#F5C93B" strokeWidth="3" />
+      <ellipse cx="21" cy="47" rx="6" ry="14" fill="#FFFDF3" /><ellipse cx="79" cy="47" rx="6" ry="14" fill="#FFFDF3" />
+      <circle cx="50" cy="47" r="9" fill="#5FA3BF" /><path d="M50 38a4.500 4.500 0 0 1 0 9a4.500 4.500 0 0 0 0 9" fill="none" />
+      <path d="M34 95L46 84H54L66 95Z" fill="#A9A294" />
+    </>
+  ),
+  門: (
+    <>
+      <path d="M15 14H47V90H15ZM53 14H85V90H53Z" fill="#B9793F" />
+      <path d="M20 19H42V44H20ZM58 19H80V44H58Z" fill="#FFF1C4" /><path d="M20 30H42M58 30H80M31 19V44M69 19V44" stroke="#7A4A2A" />
+      <path d="M20 52H42V84H20ZM58 52H80V84H58Z" fill="#A9653A" />
+      <path d="M15 12V92M85 12V92" stroke="#7A4A2A" strokeWidth="7" /><path d="M6 10H94" stroke="#7A4A2A" strokeWidth="8" />
+      <circle cx="43" cy="60" r="5" fill="none" stroke="#F5C93B" strokeWidth="3" /><circle cx="57" cy="60" r="5" fill="none" stroke="#F5C93B" strokeWidth="3" />
+    </>
+  ),
+  靑: (
+    <>
+      <path d="M50 4Q58 10 54 20H46Q42 10 50 4ZM50 22Q38 26 28 16Q42 10 50 20Q58 10 72 16Q62 26 50 22ZM50 34Q34 40 22 28Q40 20 50 32Q60 20 78 28Q66 40 50 34Z" fill="#4FA8B8" />
+      <path d="M50 48Q26 54 8 40Q34 30 50 45Q66 30 92 40Q74 54 50 48Z" fill="#2F7F9F" />
+      <path d="M50 8V54" stroke="#1F5570" strokeWidth="4" />
+      <path d="M28 54H72V92H28Z" fill="#C98F55" /><path d="M28 73H72M50 54V73" stroke="#7A4A2A" />
+      <path d="M24 52H76" stroke="#7A4A2A" strokeWidth="7" />
+    </>
+  ),
+  白: (
+    <>
+      <path d="M58 6Q42 8 42 28" fill="none" stroke="#7A4A2A" strokeWidth="5" />
+      <path d="M32 32H68Q80 44 79 58Q80 72 68 84H32Q20 72 21 58Q20 44 32 32Z" fill="#FFFFFF" />
+      <path d="M25 45Q50 49 75 45M23 58Q50 62 77 58M25 71Q50 75 75 71" fill="none" stroke="#C9C2B2" />
+      <path d="M34 25H66V34H34ZM34 82H66V90H34Z" fill="#7A4A2A" />
+      <path d="M50 90v8M44 90v5M56 90v5" stroke="#5FA3BF" />
+    </>
+  ),
+  年: (
+    <>
+      <path d="M4 90Q50 82 96 90V97H4Z" fill="#C9A24A" />
+      {tube('M46 74V91M58 74V91', 7, '#8A7560')}
+      <path d="M40 54Q52 48 64 54L68 78H36Z" fill="#5FA3BF" />
+      {tube('M40 57L28 26M64 57L77 26', 6, '#5FA3BF')}
+      <circle cx="52" cy="40" r="12" fill="#F2C9A2" /><path d="M40 38Q42 27 52 27T64 38Q52 32 40 38Z" fill={INK} /><path d="M47 41v2M57 41v2M48 47q4 3 8 0" fill="none" strokeWidth="2" />
+      <path d="M22 8H88V25H22Q14 24 13 36Q3 34 6 22Q10 9 22 8Z" fill="#F0C24B" />
+      <path d="M36 9V24M70 9V24" stroke="#A9653A" strokeWidth="4" /><path d="M42 14H64M42 20H64M76 14H88M76 20H88" stroke="#B98A25" />
+      {[[24, 13], [15, 17], [22, 21], [9, 25], [17, 28], [8, 33], [14, 37]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="4" ry="3" fill="#E9A92E" strokeWidth="1.500" />)}
+      <circle cx="28" cy="25" r="4.500" fill="#F2C9A2" /><circle cx="77" cy="25" r="4.500" fill="#F2C9A2" />
+    </>
+  ),
+  萬: (
+    <>
+      {tube('M36 50L18 60L12 82M34 44L16 46L6 62M40 56L28 68L25 88M64 50L82 60L88 82M66 44L84 46L94 62M60 56L72 68L75 88', 2.5, '#C8742A')}
+      {tube('M38 32L27 20M62 32L73 20', 5, '#C8742A')}
+      <path d="M27 24Q12 24 8 8Q18 6 24 14Q22 6 28 2Q40 12 27 24ZM73 24Q88 24 92 8Q82 6 76 14Q78 6 72 2Q60 12 73 24Z" fill="#E4822E" />
+      <path d="M50 27Q68 28 68 44Q66 58 50 60Q34 58 32 44Q32 28 50 27Z" fill="#E4822E" />
+      <path d="M33 44Q50 48 67 44M37 54Q50 58 63 54M50 28V58" fill="none" stroke="#A9531B" />
+      {[[50, 66, 7], [52, 77, 6.500], [59, 86, 6], [69, 87, 5.500]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#E4822E" />)}
+      <path d="M71 86Q82 84 74 70Q68 76 68 83Z" fill="#7A4A2A" />
+      <circle cx="44" cy="36" r="2.500" fill={INK} stroke="none" /><circle cx="56" cy="36" r="2.500" fill={INK} stroke="none" />
     </>
   ),
 };
