@@ -7,8 +7,8 @@ import { Stars } from './icons.tsx';
 
 const OPEN = SCROLLS.filter((s) => s.ready);
 const LEVELS = [
-  { name: '8급', text: '가장 먼저 배우는 글자예요', list: OPEN.filter((s) => s.id <= 5) },
-  { name: '7급', text: '8급을 마치고 배우는 글자예요', list: OPEN.filter((s) => s.id > 5) },
+  { name: '8급', text: '먼저 배워요', list: OPEN.filter((s) => s.id <= 5) },
+  { name: '7급', text: '8급 다음에 배워요', list: OPEN.filter((s) => s.id > 5) },
 ];
 /** 한 폭을 배우는 순서 */
 const STEPS = ['그림으로 만나기', '세 번 쓰기', '낱말 익히기', '도장 받기', '마무리 퀴즈'];
