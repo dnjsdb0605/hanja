@@ -15,11 +15,13 @@ export interface Progress {
   match: Record<string, number>;
   /** 폭마다 먹방울 받기에서 가장 많이 받은 수 */
   rain: Record<string, number>;
+  /** 놀이마당의 놀이마다 가장 좋은 기록. 모두 클수록 좋은 기록이에요. */
+  games: Record<string, number>;
   /** 날짜(2026-12-25)마다 배운 글자와 푼 문제 수 */
   days: Record<string, number>;
 }
 
-export const blank = (): Progress => ({ v: 1, intro: false, seals: {}, stars: {}, match: {}, rain: {}, days: {} });
+export const blank = (): Progress => ({ v: 1, intro: false, seals: {}, stars: {}, match: {}, rain: {}, games: {}, days: {} });
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const numbers = (x: unknown): Record<string, number> =>
@@ -32,7 +34,7 @@ export function parse(raw: string | null): Progress {
   try {
     const x: unknown = JSON.parse(raw ?? '');
     if (!isObj(x)) return blank();
-    return { ...x, v: 1, intro: x.intro === true, seals: numbers(x.seals), stars: numbers(x.stars), match: numbers(x.match), rain: numbers(x.rain), days: numbers(x.days) };
+    return { ...x, v: 1, intro: x.intro === true, seals: numbers(x.seals), stars: numbers(x.stars), match: numbers(x.match), rain: numbers(x.rain), games: numbers(x.games), days: numbers(x.days) };
   } catch {
     return blank();
   }
@@ -77,6 +79,7 @@ export const merge = (a: Progress, b: Progress): Progress => ({
   stars: best(Math.max, a.stars, b.stars),
   match: best(Math.min, a.match, b.match),
   rain: best(Math.max, a.rain, b.rain),
+  games: best(Math.max, a.games, b.games),
   days: best(Math.max, a.days, b.days),
 });
 
@@ -116,4 +119,8 @@ export const finishMatch = (p: Progress, scroll: number, tries: number, pairs: n
 
 export const finishRain = (p: Progress, scroll: number, caught: number, total: number, now = new Date()): Progress => ({
   ...p, rain: { ...p.rain, [scroll]: Math.max(p.rain[scroll] ?? 0, caught) }, days: studied(p, total, now),
+});
+
+export const finishGame = (p: Progress, game: string, score: number, solved: number, now = new Date()): Progress => ({
+  ...p, games: score > (p.games[game] ?? 0) ? { ...p.games, [game]: score } : p.games, days: studied(p, solved, now),
 });

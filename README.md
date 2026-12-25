@@ -15,6 +15,8 @@
 | `src/components/Painting.tsx`, `paintings/<폭>.tsx` | 두루마리 그림. 글자마다 조각이 하나예요. 2폭의 집과 마당처럼 글자가 아닌 바탕은 `base`에 넣어요. 사람은 `paintings/people.tsx`의 도구로 그려요 |
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
 | `src/components/Quiz.tsx`, `Match.tsx`, `Catch.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 먹방울 받기, 첫 이야기 |
+| `src/components/games/` | 놀이마당(`#/games`, `Hub.tsx`)과 놀이: 닮은 글자 탐정(`Spot`), 글자 더하기(`Add`), 낱말 찾기(`Words`), 획순 달리기(`Race`), 두 모둠 대결(`Duel`). 새 놀이는 `App.tsx`의 `GAMES`와 `Hub.tsx`에 더해요 |
+| `src/data/games.ts`, `src/utils/games.ts` | 놀이 자료(더하는 조각, 닮은 글자 짝, 획순을 확인 중인 글자)와 문제 만들기. 자전으로 획순을 확인하면 `UNSURE_ORDER`에서 빼요 |
 | `src/utils/trace.ts`, `shape.ts` | 획을 따라 긋는지 살피기, 그림 선을 글자로 바꾸기 |
 | `src/utils/progress.ts` | 도장·별·놀이 기록·연속 출석 저장 (localStorage `hanja_v1`, 로그인한 사람은 `hanja_v1:계정번호`), 두 진도 합치기 `merge()` |
 | `src/utils/account.ts` | 구글 로그인과 서버(Supabase `hanja_progress` 표)에 읽고 쓰기. 영어교실과 같은 방식이에요 |
