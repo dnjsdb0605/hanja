@@ -2327,6 +2327,11 @@ export const HANJA: Hanja[] = [
   },
 ];
 
+/** 폭 이름: ORDER[0]은 첫째 폭 */
+export const ORDER = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째', '열셋째', '열넷째', '열다섯째'];
+/** 다섯째 폭까지 8급이에요 */
+export const level = (id: number) => (id <= 5 ? '8급' : '7급');
+
 /** 지금 배우는 폭: 도장을 다 찍지 않은 첫 폭. 모두 찍었으면 마지막 폭이에요. */
 export const currentScroll = (seals: Record<string, number>): Scroll => {
   const open = SCROLLS.filter((s) => s.ready);

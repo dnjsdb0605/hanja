@@ -28,7 +28,7 @@ export function Hub({ progress, scroll }: { progress: Progress; scroll: Scroll }
           <li key={x.name}><a href={x.to}>{x.art}<b>{x.name}</b><span>{x.text}</span>{x.best && <small>{x.best}</small>}</a></li>
         ))}
       </ul>
-      <a className="button" href="#/">← 두루마리</a>
+      <a className="button" href="#/">← 처음 화면</a>
     </div>
   );
 }

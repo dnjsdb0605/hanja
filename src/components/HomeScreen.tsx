@@ -1,18 +1,11 @@
-import { SCROLLS, byChar, nameOf } from '../data/scrolls.ts';
+import { ORDER, level, SCROLLS, byChar, nameOf } from '../data/scrolls.ts';
 import type { Scroll } from '../data/scrolls.ts';
 import type { Progress } from '../utils/progress.ts';
 import { Glyph, Seal } from './Glyph.tsx';
 import { Painting } from './Painting.tsx';
 import { Ddorok } from './pictures.tsx';
-import { Star } from './icons.tsx';
+import { Stars } from './icons.tsx';
 
-const ORDER = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째', '열셋째', '열넷째', '열다섯째'];
-/** 다섯째 폭까지 8급이에요 */
-const level = (id: number) => (id <= 5 ? '8급' : '7급');
-
-const Stars = ({ n }: { n: number }) => (
-  <span className="stars" role="img" aria-label={`별 3개 가운데 ${n}개`}>{[1, 2, 3].map((i) => <Star key={i} on={i <= n} />)}</span>
-);
 
 export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: Progress }) {
   const has = (c: string) => !!progress.seals[c];
@@ -23,6 +16,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
 
   return (
     <div className="home">
+      <p className="to-index"><a className="button" href="#/">← 한눈에 보기</a></p>
       <section className="hang" aria-labelledby="scroll-title">
         <div className="paper">
           <div className="scroll-head">

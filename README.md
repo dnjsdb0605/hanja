@@ -11,7 +11,8 @@
 | `src/data/scrolls.ts` | 폭과 글자(뜻, 소리, 이야기, 낱말, 그림 선). `ready: true`인 폭만 열려요 |
 | `src/data/strokes/<폭>.json` | 그 폭 글자의 획 모양과 획순 |
 | `src/components/pictures.tsx` | 글자마다 그림 하나, 먹방울 또록이 |
-| `src/components/HomeScreen.tsx` | 두루마리 화면. `#/`는 지금 배우는 폭, `#/scroll/2`는 둘째 폭이에요 |
+| `src/components/IndexScreen.tsx` | 처음 화면(`#/`). 시작 단추, 한 폭을 배우는 순서, 8급·7급 폭의 차례와 내 도장이 한눈에 보여요 |
+| `src/components/HomeScreen.tsx` | 두루마리 화면. `#/scroll/2`는 둘째 폭이에요. 첫 이야기(`#/story`)는 처음 화면의 단추로 봐요 |
 | `src/components/Painting.tsx`, `paintings/<폭>.tsx` | 두루마리 그림. 글자마다 조각이 하나예요. 2폭의 집과 마당처럼 글자가 아닌 바탕은 `base`에 넣어요. 사람은 `paintings/people.tsx`의 도구로 그려요 |
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
 | `src/components/Quiz.tsx`, `Match.tsx`, `Catch.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 먹방울 받기, 첫 이야기 |

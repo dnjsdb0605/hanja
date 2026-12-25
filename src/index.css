@@ -126,6 +126,45 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .shelf small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .shelf .star { width: 20px; height: 20px; }
 
+/* 처음 화면: 배울 순서가 한눈에 보여요 */
+.to-index { width: min(1200px, calc(100% - 28px)); margin: 0 auto 24px; color: #fff; }
+.to-index .button { border-color: #fff; }
+.to-index .button:hover { background: #fff; color: var(--ink); }
+.index { padding: 10px 0 30px; color: #fff; }
+.index-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 56px; align-items: center; padding: 0 var(--side); }
+.index-head h1 { margin-bottom: 10px; }
+.index-head p { max-width: 32em; }
+.index-head .actions { margin-top: 20px; gap: 12px 22px; }
+.index-head .main-button { background: var(--paper); color: var(--ink); }
+.index-head .main-button:hover { background: #fff; }
+.index-story { display: block; border-block: 8px solid #2F6F8F; background: var(--paper); color: var(--ink); text-decoration: none; }
+.index-story .painting { min-width: 0; }
+.index-story span { display: flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 700; }
+.index-story:hover span { text-decoration: underline; }
+.way-to { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin: 30px var(--side) 0; padding: 14px 0; border-block: 2px solid #4E7C88; }
+.way-to h2 { font-size: 24px; }
+.way-to ol { display: flex; flex-wrap: wrap; gap: 6px 14px; counter-reset: way; }
+.way-to li { display: flex; align-items: center; gap: 8px; font-weight: 700; counter-increment: way; }
+.way-to li::before { content: counter(way); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 900; }
+.way-to li:not(:last-child)::after { content: "→"; margin-left: 6px; color: #BFD3D7; }
+.levels { display: grid; grid-template-columns: 1fr 2fr; gap: 28px 32px; padding: 26px var(--side) 0; }
+.levels h2 { margin-bottom: 12px; font-size: 32px; }
+.levels h2 small { font: 400 16px var(--ko); letter-spacing: 0; color: #DCE8EA; }
+.levels ul { display: grid; gap: 14px; }
+.levels section:last-child ul { grid: repeat(5, auto) / auto-flow 1fr; gap: 14px 20px; }
+.levels li { display: grid; }
+.fold { display: flex; flex-direction: column; padding: 10px 14px 12px; background: var(--paper); box-shadow: inset 5px 0 var(--wood), inset -5px 0 var(--wood); color: var(--ink); text-decoration: none; }
+.fold:hover { background: #FFFBF0; }
+.fold:hover b { text-decoration: underline; }
+.fold.here { outline: 4px solid #F5C93B; }
+.fold-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+.fold small { color: var(--muted); font-size: 15px; font-weight: 700; }
+.fold em { padding: 0 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-style: normal; font-weight: 700; }
+.fold > b { font: 400 22px/1.35 var(--title); }
+.fold-chars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: 6px; }
+.fold .fold-got { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.fold .star { width: 20px; height: 20px; }
+
 /* 이야기 */
 .intro { display: grid; justify-items: center; gap: 22px; padding: 14px 0 30px; color: #fff; }
 .intro .paper { overflow: hidden; }
@@ -355,6 +394,12 @@ mark { background: none; color: var(--seal); }
   .step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
   .board { width: min(100%, 460px); margin: 0 auto; }
   .shelf ul { grid-template-columns: 1fr 1fr; }
+  .index-head { grid-template-columns: minmax(0, 1fr); }
+  .index-story { display: flex; align-items: center; }
+  .index-story .painting { flex: 0 0 50%; width: 50%; }
+  .index-story span { flex: 1; padding: 6px 14px; }
+  .levels { grid-template-columns: minmax(0, 1fr); }
+  .levels ul { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
   .cards { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 560px) {
@@ -387,6 +432,11 @@ mark { background: none; color: var(--seal); }
   .drops { order: 3; width: 100%; justify-content: center; }
   .bloom .hang { padding: 0 10px; }
   .side { gap: 14px; }
+  .index-head .main-button { width: 100%; }
+  .way-to ol { gap: 4px 10px; }
+  .way-to li { font-size: 16px; gap: 6px; }
+  .way-to li:not(:last-child)::after { margin-left: 2px; }
+  .levels ul, .levels section:last-child ul { grid: auto-flow / minmax(0, 1fr); }
   .to-games { flex-wrap: wrap; padding: 14px 18px; }
   .to-games i { width: 100%; text-align: center; }
   .hub > ul { grid-template-columns: 1fr 1fr; gap: 12px; }

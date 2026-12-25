@@ -4,6 +4,7 @@ import { dayKey, finishGame, finishMatch, finishQuiz, finishRain, stamp, streak 
 import { useProgress } from './utils/useProgress.ts';
 import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
+import { IndexScreen } from './components/IndexScreen.tsx';
 import { Intro } from './components/Intro.tsx';
 import { Learn } from './components/Learn.tsx';
 import { Quiz } from './components/Quiz.tsx';
@@ -19,7 +20,7 @@ import { Duel } from './components/games/Duel.tsx';
 const GAMES = { spot: Spot, add: Add, words: Words, race: Race, duel: Duel };
 type Game = keyof typeof GAMES;
 
-// 주소: #/ 지금 배우는 두루마리 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/games 놀이마당 · #/game/spot 놀이
+// 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/games 놀이마당 · #/game/spot 놀이
 type Route = { page: 'home' | 'story' | 'games' } | { page: 'game'; game: Game } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain'; id: number };
 
 function readRoute(): Route {
@@ -53,7 +54,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const story = route.page === 'story' || (route.page === 'home' && !progress.intro);
   const scroll = route.page === 'learn'
     ? SCROLLS.find((s) => s.chars.includes(route.char))!
     : SCROLLS.find((s) => 'id' in route && s.id === route.id) ?? currentScroll(progress.seals);
@@ -74,10 +74,11 @@ export default function App() {
         </div>
       </header>
       <main ref={main} tabIndex={-1}>
-        {story ? (
+        {route.page === 'story' ? (
           <Intro onDone={() => {
             change((p) => ({ ...p, intro: true }));
-            location.hash = '#/';
+            // 처음 온 친구는 바로 첫 글자가 있는 폭으로 가요
+            location.hash = progress.intro ? '#/' : `#/scroll/${currentScroll(progress.seals).id}`;
           }} />
         ) : route.page === 'learn' ? (
           <Learn key={route.char} char={route.char} scroll={scroll} seals={progress.seals} onStamp={() => change((p) => stamp(p, route.char))} />
@@ -91,6 +92,8 @@ export default function App() {
           <Hub progress={progress} scroll={scroll} />
         ) : route.page === 'game' && Play ? (
           <Play key={route.game} best={progress.games[route.game]} onFinish={(score, solved) => change((p) => finishGame(p, route.game, score, solved))} />
+        ) : route.page === 'home' ? (
+          <IndexScreen progress={progress} />
         ) : (
           <HomeScreen scroll={scroll} progress={progress} />
         )}
