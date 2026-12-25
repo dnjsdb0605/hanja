@@ -14,9 +14,9 @@
 | `src/components/HomeScreen.tsx` | 두루마리 화면. `#/`는 지금 배우는 폭, `#/scroll/2`는 둘째 폭이에요 |
 | `src/components/Painting.tsx`, `paintings/<폭>.tsx` | 두루마리 그림. 글자마다 조각이 하나예요. 2폭의 집과 마당처럼 글자가 아닌 바탕은 `base`에 넣어요. 사람은 `paintings/people.tsx`의 도구로 그려요 |
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
-| `src/components/Quiz.tsx`, `Match.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 첫 이야기 |
+| `src/components/Quiz.tsx`, `Match.tsx`, `Catch.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 먹방울 받기, 첫 이야기 |
 | `src/utils/trace.ts`, `shape.ts` | 획을 따라 긋는지 살피기, 그림 선을 글자로 바꾸기 |
-| `src/utils/progress.ts` | 도장·별·연속 출석 저장 (localStorage `hanja_v1`) |
+| `src/utils/progress.ts` | 도장·별·놀이 기록·연속 출석 저장 (localStorage `hanja_v1`) |
 
 ## 새 폭 더하기
 1. 획 자료에서 새 글자를 뽑아 `strokes/<폭>.json`을 만들고 `strokes.ts`에 이어요. 획수와 모양을 우리나라 자전과 견줘요.

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { SCROLLS, currentScroll } from './data/scrolls.ts';
-import { dayKey, finishMatch, finishQuiz, load, save, stamp, streak } from './utils/progress.ts';
+import { dayKey, finishMatch, finishQuiz, finishRain, load, save, stamp, streak } from './utils/progress.ts';
 import type { Progress } from './utils/progress.ts';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { Intro } from './components/Intro.tsx';
 import { Learn } from './components/Learn.tsx';
 import { Quiz } from './components/Quiz.tsx';
 import { Match } from './components/Match.tsx';
+import { Catch } from './components/Catch.tsx';
 
-// 주소: #/ 지금 배우는 두루마리 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기
-type Route = { page: 'home' | 'story' } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match'; id: number };
+// 주소: #/ 지금 배우는 두루마리 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기
+type Route = { page: 'home' | 'story' } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain'; id: number };
 
 function readRoute(): Route {
   let hash = '';
@@ -22,7 +23,7 @@ function readRoute(): Route {
   const open = SCROLLS.filter((s) => s.ready);
   if (page === 'story') return { page };
   if (page === 'learn' && open.some((s) => s.chars.includes(x))) return { page, char: x };
-  if ((page === 'scroll' || page === 'quiz' || page === 'match') && open.some((s) => String(s.id) === x)) return { page, id: Number(x) };
+  if ((page === 'scroll' || page === 'quiz' || page === 'match' || page === 'rain') && open.some((s) => String(s.id) === x)) return { page, id: Number(x) };
   return { page: 'home' };
 }
 
@@ -73,6 +74,8 @@ export default function App() {
           <Quiz key={scroll.id} scroll={scroll} onFinish={(correct, solved) => keep(finishQuiz(progress, scroll.id, correct, solved))} />
         ) : route.page === 'match' ? (
           <Match key={scroll.id} scroll={scroll} best={progress.match[scroll.id]} onFinish={(tries, pairs) => keep(finishMatch(progress, scroll.id, tries, pairs))} />
+        ) : route.page === 'rain' ? (
+          <Catch key={scroll.id} scroll={scroll} best={progress.rain[scroll.id]} onFinish={(caught, total) => keep(finishRain(progress, scroll.id, caught, total))} />
         ) : (
           <HomeScreen scroll={scroll} progress={progress} />
         )}

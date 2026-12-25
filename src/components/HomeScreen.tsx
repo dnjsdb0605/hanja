@@ -57,6 +57,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
               <Stars n={progress.stars[s.id] ?? 0} />
             </a>
             <a className="button" href={`#/match/${s.id}`}>짝 맞추기</a>
+            <a className="button" href={`#/rain/${s.id}`}>먹방울 받기</a>
             {onward && <a className="button" href={`#/scroll/${onward.id}`}>{ORDER[onward.id - 1]} 폭 펼치기</a>}
           </div>
         </div>

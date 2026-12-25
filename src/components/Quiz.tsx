@@ -24,8 +24,16 @@ const ASK = {
 };
 
 /** 먹방울 열 개로 보여 주는 진행 */
-const Drops = ({ marks, total }: { marks: boolean[]; total: number }) => (
+export const Drops = ({ marks, total }: { marks: boolean[]; total: number }) => (
   <ul className="drops" aria-hidden="true">{Array.from({ length: total }, (_, i) => <li key={i} className={marks[i] === undefined ? '' : marks[i] ? 'right' : 'wrong'} />)}</ul>
+);
+
+/** 틀린 글자를 다시 쓰러 가는 길 */
+export const Missed = ({ chars }: { chars: string[] }) => chars.length === 0 ? <p>글자 열 개를 모두 알아요!</p> : (
+  <>
+    <p>먹이 흐려진 글자예요. 눌러서 다시 써 봐요.</p>
+    <ul className="tiles few">{chars.map((c) => <li key={c}><a className="tile" href={`#/learn/${c}`}><Glyph char={c} /><span>{nameOf(byChar(c))}</span></a></li>)}</ul>
+  </>
 );
 
 /** 폭 마무리 퀴즈: 10문제, 별 0~3개 */
@@ -89,19 +97,13 @@ export function Quiz({ scroll, onFinish }: Props) {
   if (!q) {
     const correct = marks.filter(Boolean).length;
     const stars = starsFor(correct);
-    const missed = questions.filter((_, i) => !marks[i]).map((x) => x.answer);
     return (
       <div className="play">
         <div className="play-top">{back}<Drops marks={marks} total={questions.length} /></div>
         <div className="step one">
           <div className="big-stars" role="img" aria-label={`별 3개 가운데 ${stars}개`}>{[1, 2, 3].map((i) => <Star key={i} on={i <= stars} />)}</div>
           <h1 ref={title} tabIndex={-1}>{questions.length}문제 가운데 {correct}문제를 맞혔어요</h1>
-          {missed.length > 0 ? (
-            <>
-              <p>먹이 흐려진 글자예요. 눌러서 다시 써 봐요.</p>
-              <ul className="tiles few">{missed.map((c) => <li key={c}><a className="tile" href={`#/learn/${c}`}><Glyph char={c} /><span>{nameOf(byChar(c))}</span></a></li>)}</ul>
-            </>
-          ) : <p>글자 열 개를 모두 알아요!</p>}
+          <Missed chars={questions.filter((_, i) => !marks[i]).map((x) => x.answer)} />
           <div className="actions">
             <button type="button" className="main-button" onClick={start}>한 번 더</button>
             <a className="button" href={`#/scroll/${scroll.id}`}>두루마리 보기</a>

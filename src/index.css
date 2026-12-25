@@ -205,6 +205,29 @@ mark { background: none; color: var(--seal); }
 .card.got { border-color: var(--line); color: var(--ink); font-weight: 700; cursor: default; }
 .card.got svg { width: 72%; }
 
+/* 먹방울 받기 */
+.rain-game { gap: 12px; padding-top: 12px; }
+.call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; }
+.field { --h: clamp(300px, 100dvh - 440px, 480px); position: relative; width: min(760px, 100%); height: var(--h); overflow: hidden; background: #FFFBF0; border: 3px solid var(--ink); }
+.field ul { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.field li + li { border-left: 2px dashed var(--line); }
+/* 단추 안의 먹방울이 맨 위에서 떨어지게 */
+.field button { display: flex; align-items: flex-start; width: 100%; height: 100%; padding: 0; border: 0; background: none; touch-action: manipulation; }
+.field button:enabled:hover { background: #F6EEDC80; }
+.field button:focus-visible { outline-offset: -6px; }
+.fall { display: block; width: 100%; animation: fall linear both; }
+@keyframes fall { from { transform: translateY(-20px); } to { transform: translateY(calc(var(--h) - 186px)); } }
+.still .fall { animation: none; transform: translateY(calc(var(--h) / 2 - 90px)); }
+.ink-drop { display: block; position: relative; width: min(120px, 92%); margin: 0 auto; color: #fff; transition: transform .35s, opacity .35s, filter .35s; }
+.ink-drop > svg:first-child { fill: var(--ink); }
+.ink-drop .glyph { fill: currentColor; position: absolute; left: 22%; top: 36%; width: 56%; }
+.caught .ink-drop, .blotted .ink-drop { opacity: 0; }
+.caught .mine { transform: translateY(90px) scale(.3); }
+.blotted .yes { opacity: 1; }
+.blotted .mine { opacity: .35; filter: blur(5px); transform: scale(1.25, .8); }
+.inkstone { position: absolute; left: 0; bottom: 6px; width: calc(100% / 3); pointer-events: none; transition: transform .16s ease-out; }
+.inkstone svg { width: min(170px, 94%); margin: 0 auto; }
+
 .bloom .hang { width: min(880px, 100%); margin: 12px 0; }
 .bloom .painting { min-width: 0; }
 .bloom .spot { display: none; }

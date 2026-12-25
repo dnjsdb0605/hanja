@@ -27,3 +27,9 @@ export function makeRound(s: Scroll): Question[] {
     return { kind: kinds[i], answer, choices: shuffle([answer, ...others]), word };
   });
 }
+
+/** 먹방울 받기 한 번: 정답 글자와, 왼쪽부터 떨어지는 글자 세 개 */
+export interface Shower { answer: string; lanes: string[] }
+
+export const makeRain = (s: Scroll): Shower[] =>
+  shuffle(s.chars).map((answer) => ({ answer, lanes: shuffle([answer, ...shuffle(s.chars.filter((c) => c !== answer)).slice(0, 2)]) }));
