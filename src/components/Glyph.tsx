@@ -1,0 +1,24 @@
+import { FIT, glyph } from '../data/strokes.ts';
+
+/** 붓글씨 모양 한자. 획 자료로 그려서 어느 기기에서나 똑같이 보여요. */
+export function Glyph({ char, label }: { char: string; label?: string }) {
+  return (
+    <svg className="glyph" viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <GlyphPaths char={char} />
+    </svg>
+  );
+}
+
+export const GlyphPaths = ({ char }: { char: string }) => (
+  <g transform={FIT}>{glyph(char).outlines.map((d, i) => <path key={i} d={d} />)}</g>
+);
+
+/** 빨간 도장 */
+export function Seal({ char }: { char: string }) {
+  return (
+    <svg className="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M8 12Q7 6 14 7L87 5Q95 5 94 13L95 86Q95 95 87 94L13 95Q5 95 6 87Z" fill="#C8321F" />
+      <g fill="#FFF6E6" transform="translate(12 12) scale(.76)"><GlyphPaths char={char} /></g>
+    </svg>
+  );
+}

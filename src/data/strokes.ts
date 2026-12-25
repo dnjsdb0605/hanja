@@ -1,0 +1,26 @@
+// 획 모양과 획순. strokes/1.json은 Make Me a Hanzi(graphics.txt)에서 1폭 글자만 뽑은 것이에요.
+// 사용 조건: Arphic Public License (public/ARPHICPL.TXT). 글자 칸은 1024, 위아래가 뒤집혀 있어요.
+import one from './strokes/1.json' with { type: 'json' };
+import type { Pt } from './scrolls.ts';
+import { resample } from '../utils/shape.ts';
+
+interface Raw { strokes: string[]; medians: number[][][] }
+const RAW = { ...one } as Record<string, Raw>;
+
+export interface Glyph {
+  /** 획마다 붓글씨 테두리 (1024 칸) */
+  outlines: string[];
+  /** 획마다 붓이 지나는 길 (100 칸) */
+  paths: Pt[][];
+}
+
+/** 테두리를 100 칸에 놓는 변환 */
+export const FIT = 'scale(.09765625 -.09765625) translate(0 -900)';
+
+const cache: Record<string, Glyph> = {};
+export function glyph(c: string): Glyph {
+  return (cache[c] ??= {
+    outlines: RAW[c].strokes,
+    paths: RAW[c].medians.map((m) => resample(m.map(([x, y]): Pt => [x / 10.24, (900 - y) / 10.24]))),
+  });
+}
