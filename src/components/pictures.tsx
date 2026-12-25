@@ -593,6 +593,87 @@ export const PICTURES: Record<string, ReactNode> = {
       <path d="M10 95H90" stroke="#C9D98A" strokeWidth="7" />
     </>
   ),
+  // 7폭
+  草: (
+    <>
+      <path d="M36 34Q34 18 18 12Q32 8 38 16Q38 6 34 2Q46 4 46 20Q50 8 62 2Q58 12 58 18Q68 8 84 12Q68 18 64 34Z" fill="#6FB34F" />
+      {tube('M12 75L44 73M88 75L56 73', 6, '#F5C93B')}{tube('M43 88V94M57 88V94', 6, '#2F6F8F')}<path d="M40 64H60L65 88H35Z" fill="#F5C93B" />
+      <circle cx="50" cy="48" r="20" fill="#C9D98A" /><circle cx="42" cy="46" r="2.500" fill={INK} stroke="none" /><circle cx="58" cy="46" r="2.500" fill={INK} stroke="none" /><path d="M43 54q7 6 14 0" fill="none" />
+      <path d="M34 54h4M62 54h4" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  花: (
+    <>
+      <path d="M33 26Q30 60 32 95M69 26Q58 64 66 95" fill="none" stroke="#4E9A7B" strokeWidth="5" />
+      <path d="M32 72Q22 54 4 76Q20 88 32 72ZM62 62Q74 40 94 44Q88 66 62 66ZM66 92Q84 98 96 70Q74 68 66 86Z" fill="#6FB34F" />
+      {[0, 72, 144, 216, 288].map((a) => <g key={a}><path d="M33 20C22 14 24 2 33 2S44 14 33 20Z" fill="#D98BA0" transform={`rotate(${a} 33 20)`} /><path d="M69 18C58 12 60 0 69 0S80 12 69 18Z" fill="#E4572E" transform={`rotate(${a} 69 18)`} /></g>)}
+      <circle cx="33" cy="20" r="6" fill="#F5C93B" /><circle cx="69" cy="18" r="6" fill="#F5C93B" />
+    </>
+  ),
+  植: (
+    <>
+      <path d="M26 6Q44 6 44 24Q54 34 42 42H10Q-2 34 8 24Q8 6 26 6Z" fill="#6FB34F" />
+      {tube('M26 28V92M25 44Q20 60 7 72M28 48L42 59M10 36H42', 4, '#8A6A4A')}
+      <path d="M68 40V10" stroke="#4E9A7B" strokeWidth="4" /><path d="M68 28Q50 32 46 18Q62 14 68 24ZM68 28Q86 32 90 18Q74 14 68 24ZM68 14Q60 8 68 1Q76 8 68 14Z" fill="#8CC9A6" />
+      <path d="M50 38H86V84H50Z" fill="#C98F55" /><path d="M50 50H86M50 61H86M50 72H86" stroke="#7A4A2A" /><path d="M46 36H90V44H46Z" fill="#B9793F" />
+      <path d="M42 89H96" stroke="#A9753F" strokeWidth="7" />
+    </>
+  ),
+  農: (
+    <>
+      <path d="M42 14Q34 8 38 1Q44 3 43 10Q50 -2 52 6Q50 12 44 14ZM58 14Q50 10 52 2Q58 2 58 10Q66 0 68 7Q64 13 60 14Z" fill="#6FB34F" />
+      {tube('M42 68Q34 78 16 91M56 68Q68 84 88 92', 6, '#8A7560')}{tube('M42 62L20 68M58 62L80 67', 6, '#8CC9A6')}
+      <path d="M40 58H60L64 78H36Z" fill="#8CC9A6" /><circle cx="50" cy="51" r="11" fill="#F2C9A2" /><path d="M46 52v2M54 52v2M47 57q3 2 6 0" fill="none" strokeWidth="2" /><circle cx="19" cy="68" r="4.500" fill="#F2C9A2" /><circle cx="81" cy="67" r="4.500" fill="#F2C9A2" />
+      <path d="M24 12H76L69 38H31Z" fill="#C98F55" /><path d="M28 25H72M42 13L44 37M58 13L56 37" stroke="#7A4A2A" /><path d="M25 43Q50 34 75 43Q50 50 25 43Z" fill="#F5C93B" />
+    </>
+  ),
+  村: (
+    <>
+      <path d="M26 6Q44 6 44 24Q54 34 42 42H10Q-2 34 8 24Q8 6 26 6Z" fill="#6FB34F" />
+      {tube('M26 28V92M25 44Q20 60 7 72M28 48L42 59M10 36H42', 4, '#8A6A4A')}
+      {tube('M74 8V92', 5, '#7A4A2A')}<path d="M46 18H86L97 28L86 38H46Z" fill="#E9B43C" /><path d="M54 28H82" stroke="#7A4A2A" />
+      <path d="M56 38V46" /><path d="M48 46H64Q69 56 64 66H48Q43 56 48 46Z" fill="#E4572E" /><path d="M53 48q-3 8 0 16M59 48q3 8 0 16" fill="none" stroke="#F5C93B" /><path d="M50 67h12M56 68v6" />
+      <path d="M62 93H88" stroke="#4E9A7B" strokeWidth="6" />
+    </>
+  ),
+  里: (
+    <>
+      <path d="M50 56V90" stroke="#7A4A2A" strokeWidth="6" /><path d="M4 96Q20 84 36 84H64Q80 84 96 96Z" fill="#A9753F" /><path d="M24 74Q50 62 76 74Q50 82 24 74Z" fill="#C98F55" />
+      <path d="M18 8H82V56H18Z" fill="#B9D66B" /><path d="M50 8H82V32H50ZM18 32H50V56H18Z" fill="#E9B43C" /><path d="M18 8H82V56H18ZM18 32H82M50 8V56" fill="none" stroke="#7A4A2A" strokeWidth="5" />
+      <path d="M28 24v-6M34 26v-8M40 24v-6M60 48v-6M66 50v-8M72 48v-6" stroke="#4E9A7B" strokeWidth="3" /><path d="M58 20h16M26 44h16M58 25h16M26 49h16" stroke="#A97F35" />
+    </>
+  ),
+  邑: (
+    <>
+      <path d="M24 44Q18 70 28 88Q58 98 88 88L93 68" fill="none" strokeWidth="13" /><path d="M24 44Q18 70 28 88Q58 98 88 88L93 68" fill="none" stroke="#F1E2C0" strokeWidth="8" />
+      <path d="M26 44H76V68H26Z" fill="#CFC7B4" /><path d="M49 45V67M26 56H76" stroke="#8F8875" /><path d="M20 40H82V48H20Z" fill="#4C5F6B" /><path d="M33 68V60Q38 54 43 60V68M57 68V60Q62 54 67 60V68" fill="#7A4A2A" />
+      <path d="M33 18H62V38H33Z" fill="#F3E3C3" /><path d="M42 38V28H53V38" fill="#A9412F" /><path d="M47 6Q56 14 72 18H22Q38 14 47 6Z" fill="#4C5F6B" /><path d="M47 7V1L60 4L47 8" fill="#D8432B" />
+    </>
+  ),
+  洞: (
+    <>
+      <path d="M12 8Q22 12 27 25Q12 24 12 8ZM6 32Q16 36 21 49Q6 48 6 32ZM30 54Q31 74 12 88Q4 88 6 80Q18 72 30 54Z" fill="#5FA3BF" />
+      <path d="M33 94Q32 40 44 22Q54 4 66 5Q82 6 90 24Q99 44 98 94Z" fill="#A9A294" /><path d="M45 94Q42 50 52 34Q66 20 80 34Q90 52 87 94Z" fill="#3A4750" />
+      <path d="M54 32L58 44L62 28M70 28L73 42L78 33" fill="#A9A294" /><path d="M50 58H81V84H50Z" fill="#C98F55" /><path d="M50 68H81" stroke="#7A4A2A" /><path d="M49 58Q65 46 82 58Z" fill="#B9793F" /><circle cx="65" cy="69" r="4" fill="#F5C93B" />
+      <path d="M40 60q4 6 0 12M94 56q-4 8 0 14" fill="none" stroke="#7F7869" />
+    </>
+  ),
+  然: (
+    <>
+      <path d="M12 96Q4 84 20 70Q24 80 22 96ZM34 96Q28 84 38 70Q48 82 46 96ZM54 96Q52 82 60 70Q70 82 66 96ZM78 96Q74 82 78 70Q96 82 90 96Z" fill="#E4572E" /><path d="M14 95Q13 88 18 82Q20 90 19 95ZM37 95Q35 88 39 82Q43 90 42 95ZM57 95Q56 88 60 82Q64 90 62 95ZM82 95Q79 88 81 82Q88 90 86 95Z" fill="#F5C93B" stroke="none" />
+      <path d="M36 6Q48 18 38 40Q26 62 12 64Q4 56 12 34Q22 10 36 6Z" fill="#8F4A6B" /><path d="M26 22L35 30M18 38L27 46" stroke="#F5C93B" strokeWidth="4" />
+      {tube('M62 50Q58 58 46 64M70 50Q78 58 91 64', 5, '#2F6F8F')}{tube('M60 38L48 37M74 38L88 35', 5, '#8CC4DA')}<path d="M57 34H76L79 52H55Z" fill="#8CC4DA" />
+      <circle cx="67" cy="23" r="12" fill="#F2C9A2" /><path d="M55 21Q56 10 67 10T79 21Q67 15 55 21Z" fill={INK} /><path d="M76 13L86 9L88 20L79 20Z" fill="#D8432B" /><path d="M63 24v2M71 24v2M64 30q3 2 6 0" fill="none" strokeWidth="2" />
+    </>
+  ),
+  活: (
+    <>
+      <path d="M12 8Q22 12 27 25Q12 24 12 8ZM6 32Q16 36 21 49Q6 48 6 32ZM30 54Q31 74 12 88Q4 88 6 80Q18 72 30 54Z" fill="#5FA3BF" />
+      <path d="M64 56Q62 40 50 44Q38 48 36 38Q46 30 56 34Q46 26 48 18Q58 16 63 28Q64 12 76 6Q80 18 70 30Q82 28 94 38Q90 48 78 44Q66 40 66 56Z" fill="#8CC4DA" />
+      <path d="M36 74Q38 58 64 56Q90 58 90 74Q90 94 64 95Q38 94 36 74Z" fill="#2F6F8F" /><path d="M38 80Q64 88 89 80Q84 94 64 95Q44 94 38 80Z" fill="#FFFDF3" />
+      <circle cx="50" cy="72" r="3" fill="#fff" /><circle cx="76" cy="72" r="3" fill="#fff" /><path d="M58 77q6 4 11 0" fill="none" stroke="#fff" />
+    </>
+  ),
 };
 
 /** 뜻을 나타내는 그림. label이 없으면 꾸밈 그림으로 봐요. */
