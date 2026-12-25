@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCROLLS } from './data/scrolls.ts';
+import { SCROLLS, currentScroll } from './data/scrolls.ts';
 import { dayKey, finishMatch, finishQuiz, load, save, stamp, streak } from './utils/progress.ts';
 import type { Progress } from './utils/progress.ts';
 import { HomeScreen } from './components/HomeScreen.tsx';
@@ -8,8 +8,8 @@ import { Learn } from './components/Learn.tsx';
 import { Quiz } from './components/Quiz.tsx';
 import { Match } from './components/Match.tsx';
 
-// 주소: #/ 두루마리 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기
-type Route = { page: 'home' | 'story' } | { page: 'learn'; char: string } | { page: 'quiz' | 'match'; id: number };
+// 주소: #/ 지금 배우는 두루마리 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기
+type Route = { page: 'home' | 'story' } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match'; id: number };
 
 function readRoute(): Route {
   let hash = '';
@@ -22,7 +22,7 @@ function readRoute(): Route {
   const open = SCROLLS.filter((s) => s.ready);
   if (page === 'story') return { page };
   if (page === 'learn' && open.some((s) => s.chars.includes(x))) return { page, char: x };
-  if ((page === 'quiz' || page === 'match') && open.some((s) => String(s.id) === x)) return { page, id: Number(x) };
+  if ((page === 'scroll' || page === 'quiz' || page === 'match') && open.some((s) => String(s.id) === x)) return { page, id: Number(x) };
   return { page: 'home' };
 }
 
@@ -49,7 +49,7 @@ export default function App() {
   const story = route.page === 'story' || (route.page === 'home' && !progress.intro);
   const scroll = route.page === 'learn'
     ? SCROLLS.find((s) => s.chars.includes(route.char))!
-    : SCROLLS.find((s) => 'id' in route && s.id === route.id) ?? SCROLLS[0];
+    : SCROLLS.find((s) => 'id' in route && s.id === route.id) ?? currentScroll(progress.seals);
 
   return (
     <div className="app">
@@ -74,7 +74,7 @@ export default function App() {
         ) : route.page === 'match' ? (
           <Match key={scroll.id} scroll={scroll} best={progress.match[scroll.id]} onFinish={(tries, pairs) => keep(finishMatch(progress, scroll.id, tries, pairs))} />
         ) : (
-          <HomeScreen progress={progress} />
+          <HomeScreen scroll={scroll} progress={progress} />
         )}
       </main>
       <footer>

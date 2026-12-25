@@ -25,8 +25,8 @@ export function Intro({ onDone }: { onDone: () => void }) {
       <h1 className="hidden">먹빛 두루마리 이야기</h1>
       <div className={`hang intro-scroll ${look}`}>
         <div className="paper">
-          <Painting on={() => look === 'before'} fresh="" label={look === 'before' ? '해와 달, 산과 물, 소나무와 거인이 있는 그림' : '색이 모두 씻겨 나간 하얀 두루마리'} />
-          {look === 'rain' && <div className="washing" aria-hidden="true"><Painting on={() => true} label="" /></div>}
+          <Painting scroll={1} on={() => look === 'before'} fresh="" label={look === 'before' ? '해와 달, 산과 물, 소나무와 거인이 있는 그림' : '색이 모두 씻겨 나간 하얀 두루마리'} />
+          {look === 'rain' && <div className="washing" aria-hidden="true"><Painting scroll={1} on={() => true} label="" /></div>}
           {look === 'rain' && (
             <svg className="downpour" viewBox="0 0 1200 560" aria-hidden="true">
               <g>{DROPS.map(([x, y]) => <path key={`${x}-${y}`} d={`M${x} ${y}l-10 46`} />)}</g>

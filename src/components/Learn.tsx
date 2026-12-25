@@ -49,7 +49,7 @@ export function Learn({ char, scroll, seals, onStamp }: Props) {
   return (
     <div className="play">
       <div className="play-top">
-        <a className="button" href="#/">← 두루마리</a>
+        <a className="button" href={`#/scroll/${scroll.id}`}>← 두루마리</a>
         <ol className="steps" aria-label="배우는 차례">
           {STEPS.map((name, i) => <li key={name} className={i < step ? 'past' : i === step ? 'now' : ''} aria-current={i === step ? 'step' : undefined}>{name}</li>)}
         </ol>
@@ -189,7 +189,7 @@ function Stamp({ h, say, title, scroll, seals, onStamp }: StepProps & Pick<Props
         <h2 ref={title} tabIndex={-1}>{h.alive}</h2>
         <div className="hang small">
           <div className="paper">
-            <Painting on={(c) => c === h.char || !!seals[c]} fresh={h.char} label={`두루마리 그림. ${h.alive}`} />
+            <Painting scroll={scroll.id} on={(c) => c === h.char || !!seals[c]} fresh={h.char} label={`두루마리 그림. ${h.alive}`} />
             <div className="stamped"><Seal char={h.char} /></div>
           </div>
         </div>
@@ -198,7 +198,7 @@ function Stamp({ h, say, title, scroll, seals, onStamp }: StepProps & Pick<Props
           {following
             ? <a className="main-button" href={`#/learn/${following}`}>다음 글자 ‘{nameOf(byChar(following))}’</a>
             : <a className="main-button" href={`#/quiz/${scroll.id}`}>마무리 퀴즈 풀기</a>}
-          <a className="button" href="#/">두루마리 보기</a>
+          <a className="button" href={`#/scroll/${scroll.id}`}>두루마리 보기</a>
         </div>
       </div>
     );

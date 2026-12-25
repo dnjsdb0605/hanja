@@ -64,7 +64,7 @@ export function Match({ scroll, best, onFinish }: Props) {
 
   return (
     <div className="play">
-      <div className="play-top"><a className="button" href="#/">← 두루마리</a><p className="count">뒤집은 횟수 <b>{tries}</b></p></div>
+      <div className="play-top"><a className="button" href={`#/scroll/${scroll.id}`}>← 두루마리</a><p className="count">뒤집은 횟수 <b>{tries}</b></p></div>
       <div className="step one">
         <h1 ref={title} tabIndex={-1}>{over ? '짝을 모두 찾았어요!' : '그림과 글자의 짝을 찾아요'}</h1>
         <p role="status">
@@ -86,7 +86,7 @@ export function Match({ scroll, best, onFinish }: Props) {
             );
           })}
         </ul>
-        {over && <div className="actions"><button type="button" className="main-button" onClick={again}>한 번 더</button><a className="button" href="#/">두루마리 보기</a></div>}
+        {over && <div className="actions"><button type="button" className="main-button" onClick={again}>한 번 더</button><a className="button" href={`#/scroll/${scroll.id}`}>두루마리 보기</a></div>}
       </div>
     </div>
   );

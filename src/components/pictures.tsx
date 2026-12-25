@@ -14,6 +14,7 @@ const chick = (x: number, y: number) => (
 );
 
 export const PICTURES: Record<string, ReactNode> = {
+  // 1폭
   日: (
     <>
       <circle cx="50" cy="50" r="30" fill="#D8432B" />
@@ -95,6 +96,121 @@ export const PICTURES: Record<string, ReactNode> = {
     <>
       <path d="M12 78q38-8 76 0" fill="none" stroke="#C9B68C" strokeWidth="2.500" />
       {chick(50, 30)}{chick(27, 64)}{chick(73, 64)}
+    </>
+  ),
+  // 2폭
+  父: (
+    <>
+      <path d="M61 38L20 92" stroke="#7A4A2A" strokeWidth="9" />
+      <path d="M51 5C66 8 84 22 82 38Q66 44 51 41T20 38C18 22 36 8 51 5Z" fill="#9AA5A8" />
+      <path d="M51 5C44 14 42 26 46 38M66 14q-6 8-5 18" fill="none" stroke="#6E7780" />
+      <path d="M50 42L66 34M48 36L64 44" stroke="#E9B43C" strokeWidth="4" />
+      <path d="M58 58L92 82L84 98L46 70Z" fill="#2F6F8F" />
+      <path d="M36 50Q46 42 58 54Q64 64 54 72Q42 74 34 62Z" fill="#F2C9A2" />
+      <path d="M38 55l13 9M42 50l12 9" strokeWidth="1.600" />
+    </>
+  ),
+  母: (
+    <>
+      <path d="M36 62C28 74 18 84 15 90Q50 98 85 90C82 84 72 74 64 62Z" fill="#D8432B" />
+      <path d="M36 36Q50 30 64 36L72 64H28Z" fill="#8CC9A6" />
+      <circle cx="50" cy="20" r="15" fill="#F2C9A2" />
+      <path d="M35 20Q35 4 50 4T65 20Q58 12 50 10Q42 12 35 20Z" fill={INK} />
+      <path d="M43 21q2 2 4 0M53 21q2 2 4 0M46 27q4 3 8 0" fill="none" strokeWidth="1.800" />
+      <path d="M24 66Q30 52 50 54T80 66Q70 80 48 79T24 66Z" fill="#FFFDF3" />
+      <circle cx="33" cy="65" r="9" fill="#F2C9A2" />
+      <path d="M29 65q1.500 1.500 3 0M35 65q1.500 1.500 3 0" fill="none" strokeWidth="1.500" />
+      <path d="M36 38C26 44 18 56 20 64Q24 72 34 77M64 38C74 44 82 56 80 64Q76 72 62 75" fill="none" stroke="#4E9A7B" strokeWidth="8" />
+      <circle cx="37" cy="77" r="4" fill="#F2C9A2" /><circle cx="60" cy="75" r="4" fill="#F2C9A2" />
+    </>
+  ),
+  兄: (
+    <>
+      <path d="M43 60L38 80L28 92M57 60L62 80L72 92" fill="none" stroke="#8CC4DA" strokeWidth="11" />
+      <path d="M36 52H64L68 72H32Z" fill="#2F6F8F" />
+      <path d="M20 93h14M66 93h16" stroke={INK} strokeWidth="6" />
+      <path d="M34 10Q50 2 66 10Q78 22 74 36Q68 54 50 55T26 36Q22 22 34 10Z" fill="#F2C9A2" />
+      <path d="M26 26Q28 4 50 4T74 26Q62 15 50 15T26 26Z" fill={INK} />
+      <path d="M38 24v3M62 24v3" strokeWidth="3" />
+      <path d="M37 33H63Q62 49 50 49T37 33Z" fill="#8E2A1E" /><path d="M43 45q7-6 14 0q-7 5-14 0z" fill="#F08A5D" stroke="none" />
+      <path d="M82 30l9-4M83 39h10M81 48l9 5" stroke="#E9B43C" strokeWidth="3.500" />
+    </>
+  ),
+  弟: (
+    <>
+      <path d="M50 20V94M50 24L33 6M50 24L67 6" stroke="#9A4B33" strokeWidth="9" fill="none" />
+      <path d="M34 33L67 27M33 47L67 41M33 61L67 55M36 74L68 69" stroke="#E9B43C" strokeWidth="8" />
+      <path d="M67 27Q74 34 67 41M33 47Q26 54 33 61M67 55Q74 62 68 69" fill="none" stroke="#C98A2B" strokeWidth="4" />
+      <path d="M36 74Q28 82 16 84" fill="none" stroke="#E9B43C" strokeWidth="6" />
+    </>
+  ),
+  女: (
+    <>
+      <path d="M38 56C32 70 20 82 16 90Q50 98 84 90C80 82 68 70 62 56Z" fill="#D8432B" />
+      <path d="M50 60q-3 16-12 32M50 60q3 16 12 32" fill="none" stroke="#9E2F20" />
+      <path d="M38 38Q50 32 62 38L66 58H34Z" fill="#E9B43C" />
+      <path d="M40 40C28 42 20 48 18 54Q22 62 48 63M60 40C72 42 80 48 82 54Q78 62 52 63" fill="none" stroke="#E9B43C" strokeWidth="9" />
+      <circle cx="50" cy="62" r="6" fill="#F2C9A2" />
+      <path d="M62 26Q72 36 68 50" fill="none" stroke={INK} strokeWidth="6" /><path d="M64 50l8 0l-1 11l-4-4l-5 3z" fill="#2F6F8F" />
+      <circle cx="50" cy="22" r="16" fill="#F2C9A2" />
+      <path d="M34 23Q33 5 50 5T66 23Q60 14 50 8Q42 14 34 23Z" fill={INK} />
+      <path d="M44 23v2M56 23v2M46 30q4 3 8 0" fill="none" strokeWidth="2" />
+    </>
+  ),
+  人: (
+    <>
+      <path d="M48 58L62 72L74 90" fill="none" stroke="#6FA9C0" strokeWidth="11" />
+      <path d="M46 58L38 74L25 90" fill="none" stroke="#8CC4DA" strokeWidth="11" />
+      <path d="M42 34Q52 28 60 34L56 64H38Z" fill="#4E9A7B" />
+      <path d="M50 38L44 54L32 62" fill="none" stroke="#8CC9A6" strokeWidth="8" />
+      <circle cx="30" cy="63" r="4" fill="#F2C9A2" />
+      <circle cx="50" cy="19" r="14" fill="#F2C9A2" /><path d="M36 19l-5 3l5 3" fill="#F2C9A2" />
+      <path d="M42 7Q64 0 65 20Q64 30 56 32Q58 20 48 14Q42 12 42 7Z" fill={INK} />
+      <path d="M41 18v2" strokeWidth="2.500" /><path d="M39 27q3 2 5 0" fill="none" strokeWidth="1.800" />
+      <path d="M14 93h13M66 93h13" stroke={INK} strokeWidth="6" />
+    </>
+  ),
+  外: (
+    <>
+      <circle cx="28" cy="47" r="23" fill="#FFE08A" />
+      <circle cx="26" cy="48" r="5" fill="#E9B43C" stroke="none" /><circle cx="37" cy="36" r="3" fill="#E9B43C" stroke="none" /><circle cx="35" cy="60" r="3" fill="#E9B43C" stroke="none" />
+      <path d="M64 8V93" stroke="#7A4A2A" strokeWidth="8" /><path d="M64 23H86" stroke="#7A4A2A" strokeWidth="5" />
+      <path d="M84 24v9" /><path d="M76 34H92Q99 47 92 60H76Q69 47 76 34Z" fill="#E4572E" />
+      <path d="M80 38q-4 9 0 18M88 38q4 9 0 18" fill="none" stroke="#F5C93B" />
+      <path d="M77 32h14M77 61h14M84 62v8" strokeWidth="3.500" />
+      <path d="M52 94h26" stroke="#4E9A7B" strokeWidth="6" />
+    </>
+  ),
+  寸: (
+    <>
+      <path d="M40 74H68V96H40Z" fill="#2F6F8F" />
+      <path d="M42 74V58C34 54 22 46 13 40Q9 34 16 32Q26 34 36 42L35 18Q36 12 41 17L44 34L46 9Q50 3 54 9L55 33L61 12Q66 8 68 14L65 36L73 23Q79 20 79 27L70 50Q68 58 66 62V74Z" fill="#F2C9A2" />
+      <path d="M42 58q10 6 22 2M44 46q10 5 20-2" fill="none" strokeWidth="1.600" />
+      <circle cx="49" cy="67" r="4.500" fill="#D8432B" />
+      <path d="M36 80h36" stroke="#8CC4DA" strokeWidth="5" />
+    </>
+  ),
+  長: (
+    <>
+      <path d="M14 46V94" stroke="#7A4A2A" strokeWidth="5" />
+      <path d="M38 8C58 2 66 14 86 7Q80 16 88 19Q76 24 84 34C66 42 56 32 46 40Z" fill="#fff" />
+      <path d="M50 14q16 4 26 0M52 23q14 5 24 0M50 31q12 5 22 2" fill="none" stroke="#9AA5A8" />
+      <path d="M34 50H56C66 62 74 78 78 92H28Z" fill="#8CC4DA" />
+      <path d="M44 56L30 60L16 57" fill="none" stroke="#5FA3BF" strokeWidth="9" /><circle cx="14" cy="57" r="5" fill="#F2C9A2" />
+      <path d="M36 8Q26 14 28 24L23 29L28 31Q30 42 40 42Q52 38 51 24Q50 10 36 8Z" fill="#F2C9A2" />
+      <path d="M36 8Q50 4 53 22L48 28Q46 16 34 15Q32 12 36 8Z" fill="#fff" />
+      <path d="M27 34Q36 34 46 38Q46 56 36 72Q26 56 27 34Z" fill="#fff" /><path d="M34 42q3 10 2 20" fill="none" stroke="#9AA5A8" />
+      <path d="M32 23v2" strokeWidth="2.500" /><path d="M30 19h6" stroke="#9AA5A8" strokeWidth="2.500" />
+    </>
+  ),
+  生: (
+    <>
+      <path d="M4 85Q28 74 50 84Q74 74 96 85V95H4Z" fill="#8A5A33" />
+      <path d="M50 12V84" stroke="#4E9A7B" strokeWidth="6" />
+      <path d="M50 44C34 46 20 38 14 20C34 16 48 26 50 44ZM50 44C66 46 80 38 86 20C66 16 52 26 50 44Z" fill="#4E9A7B" />
+      <path d="M50 70C40 74 30 70 24 58C36 54 48 58 50 70ZM50 70C60 74 70 70 76 58C64 54 52 58 50 70Z" fill="#8CC9A6" />
+      <path d="M50 26C43 20 44 10 50 4C56 10 57 20 50 26Z" fill="#8CC9A6" />
+      <path d="M46 40Q36 28 22 24M54 40Q64 28 78 24" fill="none" stroke="#2E6B54" />
     </>
   ),
 };

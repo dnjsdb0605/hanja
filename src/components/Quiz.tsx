@@ -70,7 +70,7 @@ export function Quiz({ scroll, onFinish }: Props) {
     else hush();
   };
 
-  const back = <a className="button" href="#/">← 두루마리</a>;
+  const back = <a className="button" href={`#/scroll/${scroll.id}`}>← 두루마리</a>;
   const noSound = silent && <p className="no-sound" role="alert">소리가 나지 않았어요. 기기의 소리를 확인해 주세요.{q?.kind === 'listen' && !picked && ` 들려줄 소리는 ${quoted(byChar(q.answer), '이에요', '예요')}.`}</p>;
 
   if (!questions.length)
@@ -104,7 +104,7 @@ export function Quiz({ scroll, onFinish }: Props) {
           ) : <p>글자 열 개를 모두 알아요!</p>}
           <div className="actions">
             <button type="button" className="main-button" onClick={start}>한 번 더</button>
-            <a className="button" href="#/">두루마리 보기</a>
+            <a className="button" href={`#/scroll/${scroll.id}`}>두루마리 보기</a>
           </div>
         </div>
       </div>

@@ -1,11 +1,13 @@
-// 획 모양과 획순. strokes/1.json은 Make Me a Hanzi(graphics.txt)에서 1폭 글자만 뽑은 것이에요.
+// 획 모양과 획순. strokes/<폭>.json은 Make Me a Hanzi(graphics.txt)에서 그 폭의 글자만 뽑은 것이에요.
+// 우리나라 획순과 다른 글자는 획의 순서만 바꿨어요 (2폭: 母, 長).
 // 사용 조건: Arphic Public License (public/ARPHICPL.TXT). 글자 칸은 1024, 위아래가 뒤집혀 있어요.
 import one from './strokes/1.json' with { type: 'json' };
+import two from './strokes/2.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one } as Record<string, Raw>;
+const RAW = { ...one, ...two } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */

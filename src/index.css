@@ -74,6 +74,8 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .pick .spot:hover circle { fill: #fff; stroke: var(--ink); }
 .flame { transform-origin: 0 514px; animation: flicker 1.4s ease-in-out infinite alternate; }
 @keyframes flicker { from { transform: scale(1, .95) skewX(-2deg); } to { transform: scale(.97, 1.05) skewX(2deg); } }
+.swing { transform-origin: 1070px 112px; animation: swing 2.6s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 .fresh { animation: bloom 1.8s .5s cubic-bezier(.3, .7, .3, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes bloom { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
 
@@ -95,6 +97,12 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .shelf b, .shelf small { display: block; }
 .shelf small { color: #BFD3D7; font-size: 15px; }
 .rolled { display: block; height: 34px; margin: 0 10px 10px; background: linear-gradient(90deg, transparent 46%, var(--seal) 0 54%, transparent 0), linear-gradient(#D8CBAC, var(--paper) 40%, #C6B790); box-shadow: -10px 0 0 -4px var(--wood), 10px 0 0 -4px var(--wood); }
+
+.rolled.shut { opacity: .55; }
+.shelf a { display: block; min-height: 48px; text-decoration: none; }
+.shelf a:hover .go { text-decoration: underline; }
+.shelf small { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.shelf .star { width: 20px; height: 20px; }
 
 /* 이야기 */
 .intro { display: grid; justify-items: center; gap: 22px; padding: 14px 0 30px; color: #fff; }

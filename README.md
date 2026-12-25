@@ -3,15 +3,16 @@
 한자를 쓰면 하얗게 된 두루마리 그림이 살아나는 무료 웹 앱이에요. 한글을 읽을 수 있는 초등학생이 써요.
 사이트: https://dnjsdb0605.github.io/hanja/
 
-지금은 첫째 폭 10글자(日 月 火 水 木 金 土 山 大 小)가 열려 있어요. 만든 사람 1you (https://www.1you.kr/)
+지금 만든 글자는 두 폭 20글자예요. 1폭 日 月 火 水 木 金 土 山 大 小, 2폭 父 母 兄 弟 女 人 外 寸 長 生. 만든 사람 1you (https://www.1you.kr/)
 
 ## 파일
 | 파일 | 내용 |
 |---|---|
 | `src/data/scrolls.ts` | 폭 다섯 개와 글자(뜻, 소리, 이야기, 낱말, 그림 선). `ready: true`인 폭만 열려요 |
-| `src/data/strokes/1.json` | 1폭 글자의 획 모양과 획순 |
+| `src/data/strokes/<폭>.json` | 그 폭 글자의 획 모양과 획순 |
 | `src/components/pictures.tsx` | 글자마다 그림 하나, 먹방울 또록이 |
-| `src/components/Painting.tsx` | 1폭 두루마리 그림. 글자마다 조각이 하나예요 |
+| `src/components/HomeScreen.tsx` | 두루마리 화면. `#/`는 지금 배우는 폭, `#/scroll/2`는 둘째 폭이에요 |
+| `src/components/Painting.tsx`, `paintings/<폭>.tsx` | 두루마리 그림. 글자마다 조각이 하나예요. 2폭의 집과 마당처럼 글자가 아닌 바탕은 `base`에 넣어요 |
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
 | `src/components/Quiz.tsx`, `Match.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 첫 이야기 |
 | `src/utils/trace.ts`, `shape.ts` | 획을 따라 긋는지 살피기, 그림 선을 글자로 바꾸기 |
@@ -20,11 +21,11 @@
 ## 새 폭 더하기
 1. 획 자료에서 새 글자를 뽑아 `strokes/<폭>.json`을 만들고 `strokes.ts`에 이어요. 획수와 모양을 우리나라 자전과 견줘요.
 2. `scrolls.ts`에 글자를, `pictures.tsx`에 그림을 더해요. `lines`는 그림 위의 선이고, 획과 수와 순서가 같아야 해요.
-3. 폭의 두루마리 그림을 그려요. 지금 `Painting.tsx`와 처음 화면은 1폭만 보여 주니, 2폭을 넣을 때 폭을 고를 수 있게 고쳐요.
+3. `paintings/<폭>.tsx`에 두루마리 그림을 그리고 `Painting.tsx`의 `SCENES`에 이어요. 왼쪽 위(x 20~140)는 도장이 찍히는 자리라 비워 둬요.
 4. `node ../hanja-plan/check.mjs`를 돌려요. 획수(`COUNT`)도 함께 적어요.
 
 ## 디자인 규칙
-- 짙은 청록 벽에 한지 두루마리를 걸었어요. 색은 `index.css` 맨 위에 있어요. 1폭 그림은 우리 옛 그림 ‘일월오봉도’를 바탕으로 새로 그렸어요.
+- 짙은 청록 벽에 한지 두루마리를 걸었어요. 색은 `index.css` 맨 위에 있어요. 1폭 그림은 우리 옛 그림 ‘일월오봉도’를 바탕으로, 2폭은 초가집 마당을 새로 그렸어요.
 - **빨간색(`--seal`)은 도장, 붓이 갈 길, 오늘 배우는 글자에만 써요.** 해·불·기둥 같은 그림 속 색은 괜찮아요.
 - 아직 배우지 않은 그림은 흐린 선으로만 보여요. 조각 안에서 `d`를 붙인 것은 색이 살아난 뒤에만 보여요.
 - 제목은 Song Myung, 나머지는 Gothic A1, 낱말 속 한자는 Noto Serif KR이에요.
@@ -36,7 +37,7 @@
 4. 서버나 AI API를 쓰지 않아요. 다른 책의 이름, 등장인물, 문장을 쓰지 않아요.
 
 ## 획순 자료
-`src/data/strokes/`의 획은 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)의 `graphics.txt`에서 필요한 글자만 뽑은 것이에요(2026-12-25, 획 모양은 고치지 않았어요). Arphic Public License를 따르고, 조건은 `public/ARPHICPL.TXT`에 있어요.
+`src/data/strokes/`의 획은 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)의 `graphics.txt`에서 필요한 글자만 뽑은 것이에요(2026-12-25). 획 모양은 고치지 않았고, 우리나라 획순과 다른 글자는 획의 순서만 바꿨어요: 母(가로획을 맨 뒤로), 長(세로획을 맨 앞으로). Arphic Public License를 따르고, 조건은 `public/ARPHICPL.TXT`에 있어요.
 
 ## 브랜치
 - `main`: 작업용이에요. 여기에 올려도 공개 사이트는 바뀌지 않아요.
