@@ -6,7 +6,9 @@ import { Painting } from './Painting.tsx';
 import { Ddorok } from './pictures.tsx';
 import { Star } from './icons.tsx';
 
-const ORDER = ['첫째', '둘째', '셋째', '넷째', '다섯째'];
+const ORDER = ['첫째', '둘째', '셋째', '넷째', '다섯째', '여섯째', '일곱째', '여덟째', '아홉째', '열째', '열한째', '열두째', '열셋째', '열넷째', '열다섯째'];
+/** 다섯째 폭까지 8급이에요 */
+const level = (id: number) => (id <= 5 ? '8급' : '7급');
 
 const Stars = ({ n }: { n: number }) => (
   <span className="stars" role="img" aria-label={`별 3개 가운데 ${n}개`}>{[1, 2, 3].map((i) => <Star key={i} on={i <= n} />)}</span>
@@ -24,7 +26,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
       <section className="hang" aria-labelledby="scroll-title">
         <div className="paper">
           <div className="scroll-head">
-            <h1 id="scroll-title"><small>{ORDER[s.id - 1]} 폭</small>{s.title}</h1>
+            <h1 id="scroll-title"><small>{ORDER[s.id - 1]} 폭 · {level(s.id)}</small>{s.title}</h1>
             <div className="say-box">
               <Ddorok mood={next ? 'happy' : 'wow'} />
               <p>

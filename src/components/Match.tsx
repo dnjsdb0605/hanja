@@ -78,7 +78,7 @@ export function Match({ scroll, best, onFinish }: Props) {
             const up = got || open.includes(i);
             return (
               <li key={i}>
-                <button type="button" className={`card ${up ? 'up' : ''} ${got ? 'got' : ''}`} disabled={got} onClick={() => flip(i)} aria-label={up ? (c.side === 'glyph' ? `글자 ${c.char}` : `${byChar(c.char).hun} 그림`) : `${i + 1}번 카드`}>
+                <button type="button" className={`card ${up ? 'up' : ''} ${got ? 'got' : ''}`} disabled={got} onClick={() => flip(i)} aria-label={up ? (c.side === 'glyph' ? `글자 ${c.char}` : `${nameOf(byChar(c.char))} 그림`) : `${i + 1}번 카드`}>
                   {up && (c.side === 'glyph' ? <Glyph char={c.char} /> : <Picture char={c.char} />)}
                   {got && <span>{nameOf(byChar(c.char))}</span>}
                 </button>
