@@ -10,6 +10,8 @@ import { FORT, FOUR } from './paintings/4.tsx';
 import { NATION, FIVE } from './paintings/5.tsx';
 import { SEASONS, SIX } from './paintings/6.tsx';
 import { FIELDS, SEVEN } from './paintings/7.tsx';
+import { PADDY, EIGHT } from './paintings/8.tsx';
+import { HILLS, NINE } from './paintings/9.tsx';
 
 /** base는 글자가 아닌 바탕 그림이에요. 그 폭의 첫 도장을 찍으면 색이 살아나요. */
 export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
@@ -20,6 +22,8 @@ export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   5: { base: NATION, pieces: FIVE },
   6: { base: SEASONS, pieces: SIX },
   7: { base: FIELDS, pieces: SEVEN },
+  8: { base: PADDY, pieces: EIGHT },
+  9: { base: HILLS, pieces: NINE },
 };
 
 interface Props {

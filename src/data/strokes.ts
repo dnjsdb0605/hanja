@@ -8,11 +8,13 @@ import four from './strokes/4.json' with { type: 'json' };
 import five from './strokes/5.json' with { type: 'json' };
 import six from './strokes/6.json' with { type: 'json' };
 import seven from './strokes/7.json' with { type: 'json' };
+import eight from './strokes/8.json' with { type: 'json' };
+import nine from './strokes/9.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven } as Record<string, Raw>;
+const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */
