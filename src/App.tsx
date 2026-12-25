@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { SCROLLS, currentScroll } from './data/scrolls.ts';
-import { dayKey, finishMatch, finishQuiz, finishRain, load, save, stamp, streak } from './utils/progress.ts';
-import type { Progress } from './utils/progress.ts';
+import { dayKey, finishMatch, finishQuiz, finishRain, stamp, streak } from './utils/progress.ts';
+import { useProgress } from './utils/useProgress.ts';
+import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { Intro } from './components/Intro.tsx';
 import { Learn } from './components/Learn.tsx';
@@ -28,7 +29,7 @@ function readRoute(): Route {
 }
 
 export default function App() {
-  const [progress, setProgress] = useState<Progress>(load);
+  const { user, progress, change, saveState, message, clearMessage, signOut } = useProgress();
   const [route, setRoute] = useState(readRoute);
   const main = useRef<HTMLElement>(null);
 
@@ -42,11 +43,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const keep = (next: Progress) => {
-    save(next);
-    setProgress(next);
-  };
-
   const story = route.page === 'story' || (route.page === 'home' && !progress.intro);
   const scroll = route.page === 'learn'
     ? SCROLLS.find((s) => s.chars.includes(route.char))!
@@ -56,32 +52,35 @@ export default function App() {
     <div className="app">
       <header className="top">
         <a className="brand" href="#/"><img src="./icon.svg" alt="" width="38" height="38" />1you 한자교실</a>
+        <div className="top-right">
         <ul className="stats" aria-label="내 기록">
           <li>연속 <b>{streak(progress.days)}</b>일</li>
           <li>오늘 <b>{progress.days[dayKey()] ?? 0}</b>번</li>
           <li>도장 <b>{Object.keys(progress.seals).length}</b>개</li>
         </ul>
+        <Account user={user} saveState={saveState} streak={streak(progress.days)} message={message} onClose={clearMessage} onSignOut={signOut} />
+        </div>
       </header>
       <main ref={main} tabIndex={-1}>
         {story ? (
           <Intro onDone={() => {
-            keep({ ...progress, intro: true });
+            change((p) => ({ ...p, intro: true }));
             location.hash = '#/';
           }} />
         ) : route.page === 'learn' ? (
-          <Learn key={route.char} char={route.char} scroll={scroll} seals={progress.seals} onStamp={() => keep(stamp(progress, route.char))} />
+          <Learn key={route.char} char={route.char} scroll={scroll} seals={progress.seals} onStamp={() => change((p) => stamp(p, route.char))} />
         ) : route.page === 'quiz' ? (
-          <Quiz key={scroll.id} scroll={scroll} onFinish={(correct, solved) => keep(finishQuiz(progress, scroll.id, correct, solved))} />
+          <Quiz key={scroll.id} scroll={scroll} onFinish={(correct, solved) => change((p) => finishQuiz(p, scroll.id, correct, solved))} />
         ) : route.page === 'match' ? (
-          <Match key={scroll.id} scroll={scroll} best={progress.match[scroll.id]} onFinish={(tries, pairs) => keep(finishMatch(progress, scroll.id, tries, pairs))} />
+          <Match key={scroll.id} scroll={scroll} best={progress.match[scroll.id]} onFinish={(tries, pairs) => change((p) => finishMatch(p, scroll.id, tries, pairs))} />
         ) : route.page === 'rain' ? (
-          <Catch key={scroll.id} scroll={scroll} best={progress.rain[scroll.id]} onFinish={(caught, total) => keep(finishRain(progress, scroll.id, caught, total))} />
+          <Catch key={scroll.id} scroll={scroll} best={progress.rain[scroll.id]} onFinish={(caught, total) => change((p) => finishRain(p, scroll.id, caught, total))} />
         ) : (
           <HomeScreen scroll={scroll} progress={progress} />
         )}
       </main>
       <footer>
-        <p>기록은 이 기기에만 저장돼요. · <a href="#/story">이야기 다시 보기</a></p>
+        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 로그인하면 다른 기기에서도 이어서 해요.'} · <a href="#/story">이야기 다시 보기</a></p>
         <p>획순 자료 <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="./ARPHICPL.TXT">사용 조건</a>) · 만든 사람 <a href="https://www.1you.kr/">1you</a></p>
       </footer>
     </div>

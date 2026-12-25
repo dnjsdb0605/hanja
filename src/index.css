@@ -37,6 +37,28 @@ svg { display: block; }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; text-decoration: none; }
 .stats { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 16px; }
 .stats b { font-variant-numeric: tabular-nums; }
+/* 로그인 */
+.top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.account { position: relative; gap: 6px; min-height: 48px; padding: 4px 18px 4px 14px; border-color: #fff; font-size: 16px; }
+.account:hover { background: #fff; color: var(--ink); }
+.account svg { flex: none; width: 24px; height: 24px; }
+.account span { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account i { position: absolute; top: -3px; right: 2px; width: 14px; height: 14px; border: 2px solid var(--wall); border-radius: 50%; background: #F5C93B; }
+.login { width: min(500px, calc(100vw - 32px)); padding: 26px 30px; border: 0; border-block: 10px solid #2F6F8F; background: var(--paper); color: var(--ink); }
+.login::backdrop { background: rgb(12 30 36 / .65); }
+.login h2 { margin-bottom: 12px; font-size: 32px; }
+.login p { margin-bottom: 12px; }
+.login .small, .login small { color: var(--muted); font-size: 15px; }
+.login .small { margin: 0; }
+.login :focus-visible { outline-color: var(--ink); }
+.login-care { padding: 10px 16px; border: 2px solid var(--line); background: #FFFBF0; }
+.login-alert { font-weight: 700; }
+.login-move { display: flex; align-items: center; gap: 12px; min-height: 48px; line-height: 1.45; }
+.login-move input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--ink); }
+.login-move small { display: block; }
+.login-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.login-buttons .main-button { flex: 1 1 auto; }
+.login-buttons .button { min-height: 62px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 18px var(--side) 26px; color: #DCE8EA; font-size: 15px; }
 footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 
@@ -243,6 +265,14 @@ mark { background: none; color: var(--seal); }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
+  .top { flex-wrap: nowrap; gap: 10px; }
+  .brand { font-size: 19px; gap: 8px; white-space: nowrap; }
+  .top-right { flex-wrap: nowrap; gap: 10px; }
+  .stats { gap: 10px; font-size: 15px; white-space: nowrap; }
+  .stats li:not(:last-child) { display: none; } /* 연속 며칠인지는 로그인 창이 알려 줘요 */
+  .account { width: 48px; padding: 0; flex: none; }
+  .account span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .login { padding: 20px; }
   .scroll-head, .tiles, .paper > .actions { padding-left: 22px; padding-right: 22px; }
   .tiles { gap: 6px; }
   .tile { font-size: 15px; }

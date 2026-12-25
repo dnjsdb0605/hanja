@@ -16,7 +16,10 @@
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
 | `src/components/Quiz.tsx`, `Match.tsx`, `Catch.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 먹방울 받기, 첫 이야기 |
 | `src/utils/trace.ts`, `shape.ts` | 획을 따라 긋는지 살피기, 그림 선을 글자로 바꾸기 |
-| `src/utils/progress.ts` | 도장·별·놀이 기록·연속 출석 저장 (localStorage `hanja_v1`) |
+| `src/utils/progress.ts` | 도장·별·놀이 기록·연속 출석 저장 (localStorage `hanja_v1`, 로그인한 사람은 `hanja_v1:계정번호`), 두 진도 합치기 `merge()` |
+| `src/utils/account.ts` | 구글 로그인과 서버(Supabase `hanja_progress` 표)에 읽고 쓰기. 영어교실과 같은 방식이에요 |
+| `src/utils/useProgress.ts` | 진도와 로그인을 묶고, 도장을 찍거나 한 판을 마칠 때마다 올리기 |
+| `src/components/Account.tsx` | 맨 위 로그인 단추와 로그인 창 |
 
 ## 새 폭 더하기
 1. 획 자료에서 새 글자를 뽑아 `strokes/<폭>.json`을 만들고 `strokes.ts`에 이어요. 획수와 모양을 우리나라 자전과 견줘요.
@@ -34,7 +37,7 @@
 1. **채워 나가기.** 있는 글자·폭·도장·별은 지우거나 바꾸지 않고 더해요. 저장 키와 형식도 그대로 둬요.
 2. 자료에서 확인한 유래만 `kind: 'origin'`, 지어낸 것은 `'memo'`(“이렇게 외워요”)로 적어요.
 3. 안내는 쉬운 존댓말, 버튼은 48px 이상, 그림은 이모지 대신 SVG로 그려요.
-4. 서버나 AI API를 쓰지 않아요. 다른 책의 이름, 등장인물, 문장을 쓰지 않아요.
+4. AI API를 쓰지 않아요. 서버는 로그인한 사람의 진도를 저장할 때만 써요. 로그인하지 않으면 아무것도 보내지 않아요. 저장하는 내용이 늘어나면 1you.kr 개인정보처리방침도 함께 고쳐요. 다른 책의 이름, 등장인물, 문장을 쓰지 않아요.
 
 ## 획순 자료
 `src/data/strokes/`의 획은 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)의 `graphics.txt`에서 필요한 글자만 뽑은 것이에요(2026-12-25). 획 모양은 고치지 않았고, 우리나라 획순과 다른 글자는 획의 순서만 바꿨어요: 母(가로획을 맨 뒤로), 長(세로획을 맨 앞으로), 海·每(꿰뚫는 가로획을 母처럼 맨 뒤로), 右·有(삐침을 먼저, KanjiVG와 같아요), 出(가운데 세로획을 먼저, KanjiVG와 같아요). 4폭에서 北(세로획 먼저)·靑(가로 둘, 세로, 가로)·萬(풀 머리 4획)은 일본 획순과 달라요. 원래 자료의 순서를 그대로 두었는데, 우리나라 자전으로 한 번 더 확인해야 해요. 5폭에서는 學(윗부분의 순서)·王(가로 둘, 세로, 가로)이 그래요.
