@@ -13,7 +13,7 @@ import { Speaker, Star } from './icons.tsx';
 interface Props {
   scroll: Scroll;
   /** 마지막 문제를 풀면 한 번 불러요 */
-  onFinish: (correct: number, solved: number) => void;
+  onFinish: (correct: number, solved: number, missed: string[]) => void;
 }
 
 const ASK = {
@@ -68,7 +68,10 @@ export function Quiz({ scroll, onFinish }: Props) {
     const all = [...picks, c];
     setPicks(all);
     say(q.answer);
-    if (all.length === questions.length) onFinish(all.filter((x, i) => x === questions[i].answer).length, all.length);
+    if (all.length === questions.length) {
+      const missed = questions.map((x) => x.answer).filter((x, i) => x !== all[i]);
+      onFinish(all.length - missed.length, all.length, missed);
+    }
   };
   const go = () => {
     const following = questions[at + 1] as Question | undefined;

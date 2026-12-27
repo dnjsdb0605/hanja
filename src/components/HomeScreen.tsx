@@ -1,5 +1,6 @@
 import { ORDER, level, SCROLLS, byChar, nameOf } from '../data/scrolls.ts';
 import type { Scroll } from '../data/scrolls.ts';
+import { faded } from '../utils/progress.ts';
 import type { Progress } from '../utils/progress.ts';
 import { Glyph, Seal } from './Glyph.tsx';
 import { Painting } from './Painting.tsx';
@@ -11,6 +12,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
   const has = (c: string) => !!progress.seals[c];
   const count = s.chars.filter(has).length;
   const next = s.chars.find((c) => !has(c));
+  const pale = faded(progress).filter((c) => s.chars.includes(c));
   // 이 폭을 다 배웠으면 아직 덜 배운 폭으로 이어 가요
   const onward = next ? undefined : SCROLLS.find((x) => x.ready && x.id !== s.id && !x.chars.every(has));
 
@@ -37,15 +39,16 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
             {s.chars.map((c) => (
               <li key={c}>
                 <a className={has(c) ? 'tile done' : c === next ? 'tile next' : 'tile'} href={`#/learn/${c}`}>
-                  {has(c) ? <Seal char={c} /> : <Glyph char={c} />}
+                  {has(c) ? <Seal char={c} pale={pale.includes(c)} /> : <Glyph char={c} />}
                   <span>{nameOf(byChar(c))}</span>
-                  {has(c) && <span className="hidden">도장 받음</span>}
+                  {has(c) && <span className="hidden">{pale.includes(c) ? '도장 받음, 흐려졌어요' : '도장 받음'}</span>}
                 </a>
               </li>
             ))}
           </ul>
           <div className="actions">
             {next && <a className="main-button" href={`#/learn/${next}`}>‘{nameOf(byChar(next))}’ 배우기</a>}
+            {pale.length > 0 && <a className="button" href={`#/review/${s.id}`}>흐려진 글자 {pale.length}개 다시 쓰기</a>}
             <a className={next ? 'button' : 'main-button'} href={`#/quiz/${s.id}`}>
               마무리 퀴즈
               <Stars n={progress.stars[s.id] ?? 0} />

@@ -21,7 +21,7 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 interface Props {
   scroll: Scroll;
   best?: number;
-  onFinish: (caught: number, total: number) => void;
+  onFinish: (caught: number, total: number, missed: string[]) => void;
 }
 
 /** 먹방울 받기: 뜻과 소리에 맞는 글자 먹방울을 벼루로 받아요 */
@@ -69,7 +69,10 @@ export function Catch({ scroll, best, onFinish }: Props) {
     const all = [...picks, now.lanes[lane]];
     setPicks(all);
     if (all[at] !== now.answer) say(now.answer);
-    if (all.length === showers.length) onFinish(all.filter((c, i) => c === showers[i].answer).length, all.length);
+    if (all.length === showers.length) {
+      const missed = showers.map((x) => x.answer).filter((x, i) => x !== all[i]);
+      onFinish(all.length - missed.length, all.length, missed);
+    }
   };
   /** 벼루를 옮겨요. 이미 그 자리에 있으면 먹방울이 빨리 떨어져요. */
   const move = (lane: number) => {

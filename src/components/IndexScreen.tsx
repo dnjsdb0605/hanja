@@ -1,4 +1,5 @@
 import { HANJA, ORDER, SCROLLS, byChar, currentScroll, nameOf, quoted, type Scroll } from '../data/scrolls.ts';
+import { faded } from '../utils/progress.ts';
 import type { Progress } from '../utils/progress.ts';
 import { Glyph, Seal } from './Glyph.tsx';
 import { Painting } from './Painting.tsx';
@@ -19,6 +20,7 @@ export function IndexScreen({ progress }: { progress: Progress }) {
   const got = OPEN.reduce((n, s) => n + s.chars.filter(has).length, 0);
   const now = currentScroll(progress.seals);
   const next = now.chars.find((c) => !has(c));
+  const pale = faded(progress);
   const isNew = !progress.intro && got === 0;
 
   const card = (s: Scroll) => {
@@ -30,7 +32,7 @@ export function IndexScreen({ progress }: { progress: Progress }) {
           <span className="fold-top"><small>{ORDER[s.id - 1]} 폭</small>{here && <em>{got ? '지금 배워요' : '여기부터 시작해요'}</em>}</span>
           <b>{s.title}</b>
           <span className="fold-chars" role="img" aria-label={`배울 글자 ${s.chars.map((c) => nameOf(byChar(c))).join(', ')}`}>
-            {s.chars.map((c) => (has(c) ? <Seal key={c} char={c} /> : <Glyph key={c} char={c} />))}
+            {s.chars.map((c) => (has(c) ? <Seal key={c} char={c} pale={pale.includes(c)} /> : <Glyph key={c} char={c} />))}
           </span>
           {(count > 0 || !!progress.stars[s.id]) && <small className="fold-got">도장 {count} / {s.chars.length} <Stars n={progress.stars[s.id] ?? 0} /></small>}
         </a>
@@ -48,6 +50,7 @@ export function IndexScreen({ progress }: { progress: Progress }) {
             {isNew ? <a className="main-button" href="#/story">처음부터 시작하기</a>
               : next ? <a className="main-button" href={`#/learn/${next}`}>{quoted(byChar(next), '을', '를')} 배우기</a>
               : <a className="main-button" href="#/games">놀이마당 가기</a>}
+            {pale.length > 0 && <a className="button" href="#/review">흐려진 글자 {pale.length}개 다시 쓰기</a>}
             {got > 0 && <p>도장 <b>{got}</b> / {HANJA.length}</p>}
           </div>
         </div>

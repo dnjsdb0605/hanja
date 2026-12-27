@@ -17,11 +17,13 @@ export interface Progress {
   rain: Record<string, number>;
   /** 놀이마당의 놀이마다 가장 좋은 기록. 모두 클수록 좋은 기록이에요. */
   games: Record<string, number>;
+  /** 글자마다 먹의 진하기: 마지막으로 쓴 때(초) × 10 + 진하기(0~5). 늘 나중 것이 큰 수라서 합칠 때 큰 쪽을 남겨요. */
+  ink: Record<string, number>;
   /** 날짜(2026-12-25)마다 배운 글자와 푼 문제 수 */
   days: Record<string, number>;
 }
 
-export const blank = (): Progress => ({ v: 1, intro: false, seals: {}, stars: {}, match: {}, rain: {}, games: {}, days: {} });
+export const blank = (): Progress => ({ v: 1, intro: false, seals: {}, stars: {}, match: {}, rain: {}, games: {}, ink: {}, days: {} });
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const numbers = (x: unknown): Record<string, number> =>
@@ -34,7 +36,7 @@ export function parse(raw: string | null): Progress {
   try {
     const x: unknown = JSON.parse(raw ?? '');
     if (!isObj(x)) return blank();
-    return { ...x, v: 1, intro: x.intro === true, seals: numbers(x.seals), stars: numbers(x.stars), match: numbers(x.match), rain: numbers(x.rain), games: numbers(x.games), days: numbers(x.days) };
+    return { ...x, v: 1, intro: x.intro === true, seals: numbers(x.seals), stars: numbers(x.stars), match: numbers(x.match), rain: numbers(x.rain), games: numbers(x.games), ink: numbers(x.ink), days: numbers(x.days) };
   } catch {
     return blank();
   }
@@ -80,6 +82,7 @@ export const merge = (a: Progress, b: Progress): Progress => ({
   match: best(Math.min, a.match, b.match),
   rain: best(Math.max, a.rain, b.rain),
   games: best(Math.max, a.games, b.games),
+  ink: best(Math.max, a.ink, b.ink),
   days: best(Math.max, a.days, b.days),
 });
 
@@ -103,9 +106,52 @@ export function streak(days: Record<string, number>, now = new Date()): number {
 /** 10문제 가운데 맞힌 수로 별을 정해요. */
 export const starsFor = (correct: number): number => (correct >= 10 ? 3 : correct >= 8 ? 2 : correct >= 6 ? 1 : 0);
 
-export const stamp = (p: Progress, c: string, now = new Date()): Progress => ({
-  ...p, seals: { ...p.seals, [c]: (p.seals[c] ?? 0) + 1 }, days: studied(p, 1, now),
+/** 진하기마다 며칠 뒤에 흐려지는지. 0은 헷갈린 글자라서 바로 흐려져요. */
+export const FADE_DAYS = [0, 2, 4, 8, 16, 32];
+const noon = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
+
+/** 글자의 진하기와 마지막으로 쓴 날. 복습이 생기기 전에 찍은 도장은 처음 공부한 날에 쓴 것으로 봐요. */
+const inkOf = (p: Progress, c: string): { depth: number; day: number } => {
+  const n = p.ink[c];
+  if (n) return { depth: Math.min(n % 10, FADE_DAYS.length - 1), day: noon(new Date(Math.floor(n / 10) * 1000)) };
+  const first = Object.keys(p.days).sort()[0];
+  return { depth: 1, day: first ? noon(new Date(`${first}T12:00:00`)) : 0 };
+};
+
+/** 며칠 뒤에 흐려지는지. 0이거나 0보다 작으면 이미 흐려졌어요. */
+export const fadesIn = (p: Progress, c: string, now = new Date()): number => {
+  const { depth, day } = inkOf(p, c);
+  return depth ? day + FADE_DAYS[depth] - noon(now) : 0;
+};
+
+/** 도장을 받은 글자 가운데 흐려진 글자. 덜 익힌 글자, 오래된 글자가 먼저예요. */
+export const faded = (p: Progress, now = new Date()): string[] =>
+  Object.keys(p.seals)
+    .filter((c) => fadesIn(p, c, now) <= 0)
+    .sort((a, b) => inkOf(p, a).depth - inkOf(p, b).depth || inkOf(p, a).day - inkOf(p, b).day);
+
+/** 지금 쓴 것으로 적어요. 다른 기기의 시계가 빨라도 방금 쓴 것이 남게 해요. */
+const inked = (p: Progress, c: string, depth: number, now: Date) => ({
+  ...p.ink, [c]: Math.max(Math.floor(now.getTime() / 1000), Math.floor((p.ink[c] ?? 0) / 10) + 1) * 10 + depth,
 });
+
+export const stamp = (p: Progress, c: string, now = new Date()): Progress => ({
+  ...p,
+  seals: { ...p.seals, [c]: (p.seals[c] ?? 0) + 1 },
+  ink: inked(p, c, p.seals[c] ? Math.max(1, inkOf(p, c).depth) : 1, now),
+  days: studied(p, 1, now),
+});
+
+/** 흐려진 글자를 다시 썼어요. 혼자 썼으면 한 단계 진해지고, 도움을 받았으면 이틀 뒤에 다시 만나요. */
+export const rewrite = (p: Progress, c: string, alone: boolean, now = new Date()): Progress => ({
+  ...p,
+  ink: inked(p, c, alone ? Math.min(inkOf(p, c).depth + 1, FADE_DAYS.length - 1) : 1, now),
+  days: studied(p, 1, now),
+});
+
+/** 헷갈린 글자는 바로 흐려져요. 아직 도장을 받지 않은 글자는 그대로 둬요. */
+export const blur = (p: Progress, chars: string[], now = new Date()): Progress =>
+  chars.filter((c) => p.seals[c]).reduce((q, c) => ({ ...q, ink: inked(q, c, 0, now) }), p);
 
 /** 마무리 퀴즈를 마치면 불러요. 별은 줄어들지 않아요. */
 export function finishQuiz(p: Progress, scroll: number, correct: number, solved: number, now = new Date()): Progress {

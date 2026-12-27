@@ -13,10 +13,10 @@ export const GlyphPaths = ({ char }: { char: string }) => (
   <g transform={FIT}>{glyph(char).outlines.map((d, i) => <path key={i} d={d} />)}</g>
 );
 
-/** 빨간 도장 */
-export function Seal({ char }: { char: string }) {
+/** 빨간 도장. pale: 오래 쓰지 않아서 흐려졌어요 */
+export function Seal({ char, pale }: { char: string; pale?: boolean }) {
   return (
-    <svg className="seal" viewBox="0 0 100 100" aria-hidden="true">
+    <svg className={pale ? 'seal pale' : 'seal'} viewBox="0 0 100 100" aria-hidden="true">
       <path d="M8 12Q7 6 14 7L87 5Q95 5 94 13L95 86Q95 95 87 94L13 95Q5 95 6 87Z" fill="#C8321F" />
       <g fill="#FFF6E6" transform="translate(12 12) scale(.76)"><GlyphPaths char={char} /></g>
     </svg>

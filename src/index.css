@@ -137,6 +137,8 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .index-head .actions { margin-top: 20px; gap: 12px 22px; }
 .index-head .main-button { background: var(--paper); color: var(--ink); }
 .index-head .main-button:hover { background: #fff; }
+.index-head .button { min-height: 62px; border-color: #fff; }
+.index-head .button:hover { background: #fff; color: var(--ink); }
 .index-story { display: block; border-block: 8px solid #2F6F8F; background: var(--paper); color: var(--ink); text-decoration: none; }
 .index-story .painting { min-width: 0; }
 .index-story span { display: flex; align-items: center; justify-content: center; min-height: 48px; font-weight: 700; }
@@ -277,6 +279,14 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .rounds .now { color: var(--ink); font-weight: 900; }
 .rounds .now::before { border-color: var(--seal); }
 .status { min-height: 1.55em; font-size: 20px; font-weight: 700; }
+.seal.pale { opacity: .36; }
+.recall { display: grid; gap: 14px; }
+.recall svg { width: 120px; }
+.darken svg { width: 120px; animation: darken 1.4s ease-out both; }
+@keyframes darken { from { opacity: .3; filter: blur(2px); } }
+.review-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.review-tiles li { display: grid; justify-items: center; gap: 6px; width: 104px; font-weight: 700; line-height: 1.3; }
+.review-tiles svg { width: 76px; }
 .print-form { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 16px; }
 .hanja { font-family: var(--hanja); font-weight: 600; }
 .print-form .hanja { font-size: 40px; line-height: 1; color: var(--ink); }
@@ -448,6 +458,9 @@ mark { background: none; color: var(--seal); }
 @keyframes stamp { from { opacity: 0; transform: scale(2.2); } }
 
 @media (max-width: 860px) {
+  .rewrite .side { display: contents; }
+  .recall { order: -1; display: flex; align-items: center; justify-content: center; }
+  .recall svg { width: 84px; }
   .tiles { grid-template-columns: repeat(5, 1fr); }
   .step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
   .board { width: min(100%, 460px); margin: 0 auto; }
