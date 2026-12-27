@@ -198,6 +198,7 @@ function Stamp({ h, say, title, scroll, seals, onStamp }: StepProps & Pick<Props
           {following
             ? <a className="main-button" href={`#/learn/${following}`}>다음 글자 ‘{nameOf(byChar(following))}’</a>
             : <a className="main-button" href={`#/quiz/${scroll.id}`}>마무리 퀴즈 풀기</a>}
+          {!following && <a className="button" href={`#/keep/${scroll.id}`}>완성한 그림 간직하기</a>}
           <a className="button" href={`#/scroll/${scroll.id}`}>두루마리 보기</a>
         </div>
       </div>

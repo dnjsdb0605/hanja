@@ -38,6 +38,14 @@ export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   15: { base: VILLAGE, pieces: FIFTEEN },
 };
 
+/** 모두 살아난 그림. 1200×560 칸 안에 그려요. */
+export const Scene = ({ scroll }: { scroll: number }) => (
+  <g stroke="#22252A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    {SCENES[scroll].base}
+    {SCENES[scroll].pieces.map((p) => <g key={p.char}>{p.art}</g>)}
+  </g>
+);
+
 interface Props {
   /** 폭 번호 */
   scroll: number;

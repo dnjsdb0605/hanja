@@ -17,8 +17,14 @@ export const GlyphPaths = ({ char }: { char: string }) => (
 export function Seal({ char, pale }: { char: string; pale?: boolean }) {
   return (
     <svg className={pale ? 'seal pale' : 'seal'} viewBox="0 0 100 100" aria-hidden="true">
-      <path d="M8 12Q7 6 14 7L87 5Q95 5 94 13L95 86Q95 95 87 94L13 95Q5 95 6 87Z" fill="#C8321F" />
-      <g fill="#FFF6E6" transform="translate(12 12) scale(.76)"><GlyphPaths char={char} /></g>
+      <SealShape char={char} />
     </svg>
   );
 }
+
+export const SealShape = ({ char }: { char: string }) => (
+  <>
+    <path d="M8 12Q7 6 14 7L87 5Q95 5 94 13L95 86Q95 95 87 94L13 95Q5 95 6 87Z" fill="#C8321F" />
+    <g fill="#FFF6E6" transform="translate(12 12) scale(.76)"><GlyphPaths char={char} /></g>
+  </>
+);
