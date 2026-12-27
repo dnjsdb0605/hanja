@@ -63,7 +63,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
       </section>
       <a className="to-games" href="#/games">
         <Ddorok mood="wow" />
-        <span><b>놀이마당</b>닮은 글자 탐정, 글자 더하기, 낱말 찾기 같은 놀이 일곱 가지가 있어요</span>
+        <span><b>놀이마당</b>닮은 글자 탐정, 글자 더하기, 낱말 찾기 같은 놀이 여덟 가지가 있어요</span>
         <i aria-hidden="true">놀러 가기 →</i>
       </a>
       <section className="shelf" aria-labelledby="shelf-title">

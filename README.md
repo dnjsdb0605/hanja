@@ -17,8 +17,8 @@
 | `src/components/Learn.tsx`, `WriteStep.tsx` | 글자 배우기: 만나기(와 듣기) → 쓰기 세 번 → 낱말 → 도장 |
 | `src/components/Review.tsx` | 흐려진 글자 다시 쓰기(`#/review`, `#/review/2`). 한 번에 다섯 글자씩, 그림과 뜻·소리만 보고 빈칸에 써요. 흐려지는 날수는 `progress.ts`의 `FADE_DAYS`(2·4·8·16·32일)예요. 마무리 퀴즈와 먹방울 받기에서 틀린 글자는 바로 흐려져요 |
 | `src/components/Quiz.tsx`, `Match.tsx`, `Catch.tsx`, `Intro.tsx` | 마무리 퀴즈, 짝 맞추기, 먹방울 받기, 첫 이야기 |
-| `src/components/games/` | 놀이마당(`#/games`, `Hub.tsx`)과 놀이: 닮은 글자 탐정(`Spot`), 글자 더하기(`Add`), 낱말 찾기(`Words`), 획순 달리기(`Race`), 두 모둠 대결(`Duel`). 새 놀이는 `App.tsx`의 `GAMES`와 `Hub.tsx`에 더해요 |
-| `src/data/games.ts`, `src/utils/games.ts` | 놀이 자료(더하는 조각, 닮은 글자 짝, 획순을 확인 중인 글자)와 문제 만들기. 자전으로 획순을 확인하면 `UNSURE_ORDER`에서 빼요 |
+| `src/components/games/` | 놀이마당(`#/games`, `Hub.tsx`)과 놀이: 닮은 글자 탐정(`Spot`), 글자 더하기(`Add`), 낱말 찾기(`Words`), 낱말 잇기(`Chain`), 획순 달리기(`Race`), 두 모둠 대결(`Duel`). 새 놀이는 `App.tsx`의 `GAMES`와 `Hub.tsx`에 더해요 |
+| `src/data/games.ts`, `src/utils/games.ts` | 놀이 자료(더하는 조각, 닮은 글자 짝, 낱말 잇기에 더 넣는 낱말 `CHAIN_WORDS`, 획순을 확인 중인 글자)와 문제 만들기. 자전으로 획순을 확인하면 `UNSURE_ORDER`에서 빼요 |
 | `src/components/PrintScreen.tsx`, `src/utils/print.ts` | 선생님 인쇄 자료(`#/print`, `#/print/2`): 따라 쓰기 학습지, 한자 카드(양면), 빙고판과 부르는 표. 크기는 `--u`(1mm)로 적어요. `UNSURE_ORDER`에 있는 글자는 학습지에 획순을 싣지 않아요 |
 | `src/components/KeepScreen.tsx`, `src/utils/saveSvg.ts` | 완성한 그림 간직하기(`#/keep/1`): 열 글자를 모두 배운 폭의 그림을 PNG로 저장하거나 A4 가로로 인쇄해요. 이름은 저장하지 않아요. 그림의 색은 CSS가 아니라 속성으로 적어야 파일에도 나와요 |
 | `src/components/ChartScreen.tsx`, `src/utils/chart.ts` | 급수별 한자표(`#/chart`): 급수 고르기, 차례·가나다·획수로 줄 세우기, 찾기. 글자를 누르면 큰 창에서 소리와 쓰는 차례가 나와요. `UNSURE_ORDER` 글자는 차례를 보여 주지 않아요 |

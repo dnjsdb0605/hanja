@@ -18,10 +18,11 @@ import { Hub } from './components/games/Hub.tsx';
 import { Spot } from './components/games/Spot.tsx';
 import { Add } from './components/games/Add.tsx';
 import { Words } from './components/games/Words.tsx';
+import { Chain } from './components/games/Chain.tsx';
 import { Race } from './components/games/Race.tsx';
 import { Duel } from './components/games/Duel.tsx';
 
-const GAMES = { spot: Spot, add: Add, words: Words, race: Race, duel: Duel };
+const GAMES = { spot: Spot, add: Add, words: Words, chain: Chain, race: Race, duel: Duel };
 type Game = keyof typeof GAMES;
 
 // 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/review 흐려진 글자 다시 쓰기 · #/review/1 첫째 폭만 다시 쓰기 · #/games 놀이마당 · #/game/spot 놀이 · #/keep/1 완성한 그림 저장·인쇄 · #/chart 급수별 한자표 · #/print 인쇄 자료 · #/print/2 둘째 폭 인쇄 자료

@@ -1,7 +1,7 @@
 // 놀이마당의 문제를 만들어요. 화면과 상관없는 계산만 있어요.
-import { HANJA, SCROLLS } from '../data/scrolls.ts';
+import { HANJA, SCROLLS, byChar } from '../data/scrolls.ts';
 import type { Pt, Word } from '../data/scrolls.ts';
-import { LOOKALIKES, RECIPES, UNSURE_ORDER } from '../data/games.ts';
+import { CHAIN_WORDS, LOOKALIKES, RECIPES, UNSURE_ORDER } from '../data/games.ts';
 import type { Recipe } from '../data/games.ts';
 import { glyph } from '../data/strokes.ts';
 import { shuffle } from './deck.ts';
@@ -63,14 +63,69 @@ export const sameParts = (a: string[], b: string[]): boolean => [...a].sort().jo
 const WORDS: Word[] = [...new Map(HANJA.flatMap((h) => h.words)
   .filter((w) => [...w.hanja].length === 2 && [...w.hanja].every((c) => POOL.all.includes(c)))
   .map((w) => [w.hanja, w])).values()];
-export const wordsOf = (scope: Scope): Word[] =>
-  WORDS.filter((w) => (scope === '7' ? [...w.hanja].some((c) => POOL[7].includes(c)) : [...w.hanja].every((c) => POOL[scope].includes(c))));
+const inScope = (list: Word[], scope: Scope): Word[] =>
+  list.filter((w) => (scope === '7' ? [...w.hanja].some((c) => POOL[7].includes(c)) : [...w.hanja].every((c) => POOL[scope].includes(c))));
+export const wordsOf = (scope: Scope): Word[] => inScope(WORDS, scope);
 
 export interface Board { words: Word[]; tiles: string[] }
 /** 낱말 여섯 개와, 그 글자를 흩어 놓은 글자판 */
 export function makeBoard(scope: Scope): Board {
   const words = take(wordsOf(scope), 6, (w) => w.hanja);
   return { words, tiles: shuffle(words.flatMap((w) => [...w.hanja])) };
+}
+
+// ── 낱말 잇기 ──
+const LINKS: Word[] = [...WORDS, ...CHAIN_WORDS.map(([hanja, ko, means]) => ({ hanja, ko, means }))];
+export const linksOf = (scope: Scope): Word[] => inScope(LINKS, scope);
+export const headOf = (w: Word): string => [...w.hanja][0];
+export const tailOf = (w: Word): string => [...w.hanja][1];
+
+export interface Link {
+  answer: Word;
+  /** 낱말 네 개. 앞 낱말의 끝 글자로 시작하는 것은 답 하나뿐이에요. */
+  choices: Word[];
+  /** 앞쪽은 한자를 보고, 뒤쪽은 한글과 뜻을 보고 이어요 */
+  by: 'hanja' | 'means';
+}
+export interface Chain { first: Word; links: Link[] }
+/** 한 판에 잇는 횟수 */
+export const JOINS = 10;
+
+/** 낱말 열한 개가 끝까지 이어지는 길을 찾아요. 막히면 되돌아가요. 잇는 글자는 한 번씩만 나와요. */
+function path(words: Word[]): Word[] {
+  const go = (way: Word[], used: string[]): Word[] | null => {
+    if (way.length > JOINS) return way;
+    const c = tailOf(way[way.length - 1]);
+    if (used.includes(c)) return null;
+    for (const w of shuffle(words.filter((x) => headOf(x) === c && !way.includes(x)))) {
+      const found = go([...way, w], [...used, c]);
+      if (found) return found;
+    }
+    return null;
+  };
+  for (const w of shuffle(words)) {
+    const found = go([w], []);
+    if (found) return found;
+  }
+  throw new Error('이어지는 낱말이 모자라요');
+}
+
+export function makeChain(scope: Scope): Chain {
+  const words = linksOf(scope);
+  const way = path(words);
+  const links = way.slice(1).map((answer, i): Link => {
+    const c = headOf(answer);
+    const rest = shuffle(words.filter((w) => headOf(w) !== c && w.ko !== answer.ko && !way.includes(w)));
+    // 소리가 같은 글자(校와 敎), 닮은 글자나 그 글자로 끝나는 낱말을 하나씩 섞어서 잘 살펴보게 해요
+    const same = rest.filter((w) => byChar(headOf(w)).eum === byChar(c).eum).slice(0, 1);
+    const like = rest.filter((w) => tailOf(w) === c || LOOKALIKES.some((p) => p.includes(c) && p.includes(headOf(w)))).slice(0, 1);
+    const choices = [answer];
+    for (const w of [...same, ...like, ...rest]) {
+      if (choices.length < 4 && choices.every((x) => headOf(x) !== headOf(w) && x.ko !== w.ko)) choices.push(w);
+    }
+    return { answer, choices: shuffle(choices), by: i < JOINS / 2 ? 'hanja' : 'means' };
+  });
+  return { first: way[0], links };
 }
 
 // ── 획순 달리기 ──
