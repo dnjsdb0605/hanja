@@ -20,6 +20,7 @@
 | `src/components/games/` | 놀이마당(`#/games`, `Hub.tsx`)과 놀이: 닮은 글자 탐정(`Spot`), 글자 더하기(`Add`), 낱말 찾기(`Words`), 획순 달리기(`Race`), 두 모둠 대결(`Duel`). 새 놀이는 `App.tsx`의 `GAMES`와 `Hub.tsx`에 더해요 |
 | `src/data/games.ts`, `src/utils/games.ts` | 놀이 자료(더하는 조각, 닮은 글자 짝, 획순을 확인 중인 글자)와 문제 만들기. 자전으로 획순을 확인하면 `UNSURE_ORDER`에서 빼요 |
 | `src/components/PrintScreen.tsx`, `src/utils/print.ts` | 선생님 인쇄 자료(`#/print`, `#/print/2`): 따라 쓰기 학습지, 한자 카드(양면), 빙고판과 부르는 표. 크기는 `--u`(1mm)로 적어요. `UNSURE_ORDER`에 있는 글자는 학습지에 획순을 싣지 않아요 |
+| `src/components/ChartScreen.tsx`, `src/utils/chart.ts` | 급수별 한자표(`#/chart`): 급수 고르기, 차례·가나다·획수로 줄 세우기, 찾기. 글자를 누르면 큰 창에서 소리와 쓰는 차례가 나와요. `UNSURE_ORDER` 글자는 차례를 보여 주지 않아요 |
 | `src/utils/trace.ts`, `shape.ts` | 획을 따라 긋는지 살피기, 그림 선을 글자로 바꾸기 |
 | `src/utils/progress.ts` | 도장·별·놀이 기록·먹의 진하기(`ink`)·연속 출석 저장 (localStorage `hanja_v1`, 로그인한 사람은 `hanja_v1:계정번호`), 두 진도 합치기 `merge()` |
 | `src/utils/account.ts` | 구글 로그인과 서버(Supabase `hanja_progress` 표)에 읽고 쓰기. 영어교실과 같은 방식이에요 |

@@ -5,6 +5,7 @@ import type { Pt } from '../data/scrolls.ts';
 import { FIT, glyph } from '../data/strokes.ts';
 import { points } from '../utils/shape.ts';
 import { drag, lift, newTrace, press } from '../utils/trace.ts';
+import { useDemo } from '../utils/useDemo.ts';
 import type { StepProps } from './Learn.tsx';
 import { Speaker } from './icons.tsx';
 import { Seal } from './Glyph.tsx';
@@ -35,15 +36,13 @@ export function WriteStep({ h, say, title, onNext, onRewrite, nextName = '낱말
   const helped = useRef(false);
   const [alone, setAlone] = useState(false);
   const [trace, setTrace] = useState(newTrace);
-  const [demo, setDemo] = useState<{ stroke: number; at: number } | null>(null);
+  const { demo, play, stop: stopDemo } = useDemo(paths);
   // 손가락이 빠르면 화면이 다시 그려지기 전에 다음 자리가 와요. 그래서 최신 값을 따로 들고 있어요.
   const now = useRef(trace);
-  const frame = useRef(0);
   const next = useRef<HTMLButtonElement>(null);
   const { slack } = ROUNDS[round];
   const done = trace.stroke === paths.length;
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   useEffect(() => {
     if (done) next.current?.focus({ preventScroll: true });
   }, [done]);
@@ -60,10 +59,6 @@ export function WriteStep({ h, say, title, onNext, onRewrite, nextName = '낱말
     const self = !helped.current && t.misses <= MANY_MISSES;
     setAlone(self);
     onRewrite?.(self);
-  };
-  const stopDemo = () => {
-    cancelAnimationFrame(frame.current);
-    setDemo(null);
   };
   const open = (r: number) => {
     stopDemo();
@@ -90,20 +85,8 @@ export function WriteStep({ h, say, title, onNext, onRewrite, nextName = '낱말
   };
 
   const showHow = () => {
-    stopDemo();
     helped.current = true;
-    let t0 = 0;
-    const lengths = paths.map((s) => s.length + 14); // 획 사이에 조금 쉬어요
-    const tick = (time: number) => {
-      t0 ||= time;
-      let n = Math.floor((time - t0) / 20);
-      let stroke = 0;
-      while (stroke < lengths.length && n >= lengths[stroke]) n -= lengths[stroke++];
-      if (stroke === lengths.length) return setDemo(null);
-      setDemo({ stroke, at: Math.min(n, paths[stroke].length - 1) });
-      frame.current = requestAnimationFrame(tick);
-    };
-    frame.current = requestAnimationFrame(tick);
+    play();
   };
 
   const cur = demo ?? trace;

@@ -167,6 +167,38 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .fold .fold-got { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
 .fold .star { width: 20px; height: 20px; }
 
+/* 급수별 한자표 */
+.chart h1 { margin: 14px 0 6px; font-size: 40px; }
+.chart fieldset { margin: 0; padding: 0; border: 0; }
+.chart legend, .find { font-size: 18px; font-weight: 900; }
+.chart legend { padding: 0 0 6px; }
+.chart-set { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 32px; margin: 16px 0 10px; }
+.find { display: grid; gap: 6px; flex: 1 1 220px; }
+.find input { width: 100%; min-height: 48px; padding: 4px 14px; border: 2px solid var(--line); border-radius: 0; background: #FFFBF0; color: var(--ink); font: 700 18px var(--ko); }
+.chart-count { font-weight: 700; }
+.chart section h2 { margin: 18px 0 8px; font-size: 24px; }
+.chart section ul { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+.chart section button { display: grid; justify-items: center; gap: 4px; width: 100%; height: 100%; padding: 10px 2px 8px; border: 2px solid var(--line); background: #FFFBF0; font-weight: 700; line-height: 1.3; }
+.chart section button:hover { border-color: var(--ink); background: #fff; }
+.chart section .glyph { width: 62px; }
+.char-box { width: min(900px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.char-in { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px 36px; align-items: center; }
+.char-board { display: grid; justify-items: center; gap: 12px; }
+.char-board .board { width: 100%; }
+.char-play { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; font-size: 18px; font-variant-numeric: tabular-nums; }
+.char-box p { margin: 0; }
+.char-box h2.name { margin: 0; font-size: clamp(38px, 5vw, 62px); }
+.char-side { display: grid; gap: 14px; }
+.char-words { display: grid; gap: 10px; }
+.char-words li { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
+.char-words .hanja { font-size: 40px; line-height: 1.2; }
+.char-words b { display: block; }
+.char-in > .no-sound, .char-nav { grid-column: 1 / -1; }
+.char-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.char-nav .main-button { margin-left: auto; }
+.char-nav .button { min-height: 62px; }
+.char-nav .button:disabled { opacity: .35; pointer-events: none; }
+
 /* 인쇄 자료. --u는 1mm예요. 화면에서는 폭에 맞춰 줄어들어요. */
 .index .to-print { margin-top: 14px; }
 .print-set { flex: none; }
@@ -458,6 +490,7 @@ mark { background: none; color: var(--seal); }
 @keyframes stamp { from { opacity: 0; transform: scale(2.2); } }
 
 @media (max-width: 860px) {
+  .chart section ul { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
   .rewrite .side { display: contents; }
   .recall { order: -1; display: flex; align-items: center; justify-content: center; }
   .recall svg { width: 84px; }
@@ -487,6 +520,12 @@ mark { background: none; color: var(--seal); }
   .tiles { gap: 6px; }
   .tile { font-size: 15px; }
   .tile svg { width: 46px; }
+  .char-box { padding: 16px; }
+  .char-in { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .char-board .board { width: min(100%, 38dvh); }
+  .char-nav { position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 10px 16px; gap: 8px; background: var(--paper); border-top: 2px solid var(--line); }
+  .char-nav .main-button { flex: 1; min-height: 52px; padding: 6px 10px; font-size: 18px; }
+  .char-nav .button { flex: 1; min-height: 52px; padding: 6px 10px; }
   .play { width: 100%; padding: 14px 18px 28px; }
   .play-top { gap: 10px; }
   .steps { width: 100%; margin: 0; }

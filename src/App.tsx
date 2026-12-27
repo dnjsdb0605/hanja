@@ -6,6 +6,7 @@ import { Account } from './components/Account.tsx';
 import { HomeScreen } from './components/HomeScreen.tsx';
 import { IndexScreen } from './components/IndexScreen.tsx';
 import { Intro } from './components/Intro.tsx';
+import { ChartScreen } from './components/ChartScreen.tsx';
 import { PrintScreen } from './components/PrintScreen.tsx';
 import { Review } from './components/Review.tsx';
 import { Learn } from './components/Learn.tsx';
@@ -22,8 +23,8 @@ import { Duel } from './components/games/Duel.tsx';
 const GAMES = { spot: Spot, add: Add, words: Words, race: Race, duel: Duel };
 type Game = keyof typeof GAMES;
 
-// 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/review 흐려진 글자 다시 쓰기 · #/review/1 첫째 폭만 다시 쓰기 · #/games 놀이마당 · #/game/spot 놀이 · #/print 인쇄 자료 · #/print/2 둘째 폭 인쇄 자료
-type Route = { page: 'home' | 'story' | 'games' } | { page: 'print' | 'review'; id?: number } | { page: 'game'; game: Game } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain'; id: number };
+// 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/review 흐려진 글자 다시 쓰기 · #/review/1 첫째 폭만 다시 쓰기 · #/games 놀이마당 · #/game/spot 놀이 · #/chart 급수별 한자표 · #/print 인쇄 자료 · #/print/2 둘째 폭 인쇄 자료
+type Route = { page: 'home' | 'story' | 'games' | 'chart' } | { page: 'print' | 'review'; id?: number } | { page: 'game'; game: Game } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain'; id: number };
 
 function readRoute(): Route {
   let hash = '';
@@ -34,7 +35,7 @@ function readRoute(): Route {
   }
   const [, page, x] = hash.match(/^#\/(\w+)(?:\/(.+))?$/) ?? [];
   const open = SCROLLS.filter((s) => s.ready);
-  if (page === 'story' || page === 'games') return { page };
+  if (page === 'story' || page === 'games' || page === 'chart') return { page };
   if (page === 'print' || page === 'review') return { page, id: open.find((s) => String(s.id) === x)?.id };
   if (page === 'game' && Object.hasOwn(GAMES, x ?? '')) return { page, game: x as Game };
   if (page === 'learn' && open.some((s) => s.chars.includes(x))) return { page, char: x };
@@ -95,6 +96,8 @@ export default function App() {
           <Hub progress={progress} scroll={scroll} />
         ) : route.page === 'game' && Play ? (
           <Play key={route.game} best={progress.games[route.game]} onFinish={(score, solved) => change((p) => finishGame(p, route.game, score, solved))} />
+        ) : route.page === 'chart' ? (
+          <ChartScreen />
         ) : route.page === 'review' ? (
           <Review key={route.id ?? 0} scroll={route.id ? scroll : undefined} progress={progress} onRewrite={(c, alone) => change((p) => rewrite(p, c, alone))} />
         ) : route.page === 'print' ? (

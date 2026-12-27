@@ -79,6 +79,10 @@ export function IndexScreen({ progress }: { progress: Progress }) {
         <span><b>놀이마당</b>닮은 글자 탐정, 글자 더하기, 낱말 찾기 같은 놀이 일곱 가지가 있어요</span>
         <i aria-hidden="true">놀러 가기 →</i>
       </a>
+      <a className="to-games to-print" href="#/chart">
+        <span><b>급수별 한자표</b>150글자를 한눈에 보고, 누르면 소리와 쓰는 차례가 나와요</span>
+        <i aria-hidden="true">펼쳐 보기 →</i>
+      </a>
       <a className="to-games to-print" href="#/print">
         <span><b>선생님 인쇄 자료</b>따라 쓰기 학습지, 한자 카드, 빙고판을 A4로 인쇄해요</span>
         <i aria-hidden="true">고르러 가기 →</i>
