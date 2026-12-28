@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { SCROLLS, currentScroll } from './data/scrolls.ts';
+import { SCROLLS, SECOND, currentScroll } from './data/scrolls.ts';
 import { blur, dayKey, finishGame, finishMatch, finishQuiz, finishRain, rewrite, stamp, streak } from './utils/progress.ts';
 import { useProgress } from './utils/useProgress.ts';
 import { Account } from './components/Account.tsx';
@@ -25,8 +25,8 @@ import { Duel } from './components/games/Duel.tsx';
 const GAMES = { spot: Spot, add: Add, words: Words, chain: Chain, race: Race, duel: Duel };
 type Game = keyof typeof GAMES;
 
-// 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/review 흐려진 글자 다시 쓰기 · #/review/1 첫째 폭만 다시 쓰기 · #/games 놀이마당 · #/game/spot 놀이 · #/keep/1 완성한 그림 저장·인쇄 · #/chart 급수별 한자표 · #/print 인쇄 자료 · #/print/2 둘째 폭 인쇄 자료
-type Route = { page: 'home' | 'story' | 'games' | 'chart' } | { page: 'print' | 'review'; id?: number } | { page: 'game'; game: Game } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain' | 'keep'; id: number };
+// 주소: #/ 한눈에 보는 처음 화면 · #/scroll/2 둘째 폭 · #/story 이야기 · #/story/2 둘째 두루마리 이야기 · #/learn/日 글자 배우기 · #/quiz/1 마무리 퀴즈 · #/match/1 짝 맞추기 · #/rain/1 먹방울 받기 · #/review 흐려진 글자 다시 쓰기 · #/review/1 첫째 폭만 다시 쓰기 · #/games 놀이마당 · #/game/spot 놀이 · #/keep/1 완성한 그림 저장·인쇄 · #/chart 급수별 한자표 · #/print 인쇄 자료 · #/print/2 둘째 폭 인쇄 자료
+type Route = { page: 'home' | 'games' | 'chart' } | { page: 'story'; second: boolean } | { page: 'print' | 'review'; id?: number } | { page: 'game'; game: Game } | { page: 'learn'; char: string } | { page: 'scroll' | 'quiz' | 'match' | 'rain' | 'keep'; id: number };
 
 function readRoute(): Route {
   let hash = '';
@@ -37,7 +37,8 @@ function readRoute(): Route {
   }
   const [, page, x] = hash.match(/^#\/(\w+)(?:\/(.+))?$/) ?? [];
   const open = SCROLLS.filter((s) => s.ready);
-  if (page === 'story' || page === 'games' || page === 'chart') return { page };
+  if (page === 'story') return { page, second: x === '2' };
+  if (page === 'games' || page === 'chart') return { page };
   if (page === 'print' || page === 'review') return { page, id: open.find((s) => String(s.id) === x)?.id };
   if (page === 'game' && Object.hasOwn(GAMES, x ?? '')) return { page, game: x as Game };
   if (page === 'learn' && open.some((s) => s.chars.includes(x))) return { page, char: x };
@@ -81,7 +82,11 @@ export default function App() {
       </header>
       <main ref={main} tabIndex={-1}>
         {route.page === 'story' ? (
-          <Intro onDone={() => {
+          <Intro key={String(route.second)} second={route.second} onDone={() => {
+            if (route.second) {
+              location.hash = `#/scroll/${SECOND}`;
+              return;
+            }
             change((p) => ({ ...p, intro: true }));
             // 처음 온 친구는 바로 첫 글자가 있는 폭으로 가요
             location.hash = progress.intro ? '#/' : `#/scroll/${currentScroll(progress.seals).id}`;

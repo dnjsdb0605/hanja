@@ -1,4 +1,4 @@
-import { HANJA, ORDER, SCROLLS, byChar, currentScroll, nameOf, quoted, type Scroll } from '../data/scrolls.ts';
+import { HANJA, ORDER, SCROLLS, byChar, currentScroll, level, nameOf, quoted, type Scroll } from '../data/scrolls.ts';
 import { faded } from '../utils/progress.ts';
 import type { Progress } from '../utils/progress.ts';
 import { Glyph, Seal } from './Glyph.tsx';
@@ -8,8 +8,9 @@ import { Stars } from './icons.tsx';
 
 const OPEN = SCROLLS.filter((s) => s.ready);
 const LEVELS = [
-  { name: '8급', text: '먼저 배워요', list: OPEN.filter((s) => s.id <= 5) },
-  { name: '7급', text: '8급 다음에 배워요', list: OPEN.filter((s) => s.id > 5) },
+  { name: '8급', text: '먼저 배워요', list: OPEN.filter((s) => level(s.id) === '8급') },
+  { name: '7급', text: '8급 다음에 배워요', list: OPEN.filter((s) => level(s.id) === '7급') },
+  { name: '6급', text: '둘째 두루마리, 서울 잔치로 떠나는 길이에요. 새 폭이 이어서 나와요', list: OPEN.filter((s) => level(s.id) === '6급') },
 ];
 /** 한 폭을 배우는 순서 */
 const STEPS = ['그림으로 만나기', '세 번 쓰기', '낱말 익히기', '도장 받기', '마무리 퀴즈'];
@@ -67,9 +68,12 @@ export function IndexScreen({ progress }: { progress: Progress }) {
 
       <div className="levels">
         {LEVELS.map((l) => (
-          <section key={l.name} aria-labelledby={`level-${l.name}`}>
+          <section key={l.name} className={`lv${l.name[0]}`} aria-labelledby={`level-${l.name}`}>
             <h2 id={`level-${l.name}`}>{l.name} <small>{l.list.length * 10}글자 · {l.text}</small></h2>
-            <ul>{l.list.map(card)}</ul>
+            <ul>
+              {l.list.map(card)}
+              {l.name === '6급' && <li><a className="fold second-story" href="#/story/2"><b>둘째 두루마리 이야기</b><span>또록이와 함께 서울까지 가요. 무슨 일이 생겼는지 볼까요?</span><small>이야기 보기 →</small></a></li>}
+            </ul>
           </section>
         ))}
       </div>
@@ -80,7 +84,7 @@ export function IndexScreen({ progress }: { progress: Progress }) {
         <i aria-hidden="true">놀러 가기 →</i>
       </a>
       <a className="to-games to-print" href="#/chart">
-        <span><b>급수별 한자표</b>150글자를 한눈에 보고, 누르면 소리와 쓰는 차례가 나와요</span>
+        <span><b>급수별 한자표</b>{HANJA.length}글자를 한눈에 보고, 누르면 소리와 쓰는 차례가 나와요</span>
         <i aria-hidden="true">펼쳐 보기 →</i>
       </a>
       <a className="to-games to-print" href="#/print">

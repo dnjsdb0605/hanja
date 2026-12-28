@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { UNSURE_ORDER } from '../data/games.ts';
-import { byChar, nameOf } from '../data/scrolls.ts';
+import { LEVELS as GRADES, byChar, nameOf } from '../data/scrolls.ts';
 import type { Hanja } from '../data/scrolls.ts';
 import { FIT, glyph } from '../data/strokes.ts';
 import { chart, levelOf, strokesOf } from '../utils/chart.ts';
@@ -13,7 +13,7 @@ import { Title } from './games/Frame.tsx';
 import { Marked } from './Learn.tsx';
 import { Speaker } from './icons.tsx';
 
-const LEVELS: [Level, string][] = [['all', '모두'], ['8급', '8급'], ['7급', '7급']];
+const LEVELS: [Level, string][] = [['all', '모두'], ...GRADES.map((x): [Level, string] => [x, x])];
 const SORTS: [Sort, string][] = [['order', '배우는 차례'], ['sound', '가나다'], ['strokes', '획수']];
 
 const Picks = <T extends string>({ name, list, value, onPick }: { name: string; list: [T, string][]; value: T; onPick: (v: T) => void }) => (

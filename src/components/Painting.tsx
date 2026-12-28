@@ -18,6 +18,7 @@ import { ROOM, TWELVE } from './paintings/12.tsx';
 import { MARKET, THIRTEEN } from './paintings/13.tsx';
 import { FIELD, FOURTEEN } from './paintings/14.tsx';
 import { VILLAGE, FIFTEEN } from './paintings/15.tsx';
+import { HOME, SIXTEEN } from './paintings/16.tsx';
 
 /** base는 글자가 아닌 바탕 그림이에요. 그 폭의 첫 도장을 찍으면 색이 살아나요. */
 export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
@@ -36,6 +37,7 @@ export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   13: { base: MARKET, pieces: THIRTEEN },
   14: { base: FIELD, pieces: FOURTEEN },
   15: { base: VILLAGE, pieces: FIFTEEN },
+  16: { base: HOME, pieces: SIXTEEN },
 };
 
 /** 모두 살아난 그림. 1200×560 칸 안에 그려요. */

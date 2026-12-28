@@ -153,7 +153,9 @@ footer a { display: inline-block; padding: 8px 0; margin: -8px 0; }
 .levels h2 { margin-bottom: 12px; font-size: 32px; }
 .levels h2 small { font: 400 16px var(--ko); letter-spacing: 0; color: #DCE8EA; }
 .levels ul { display: grid; gap: 14px; }
-.levels section:last-child ul { grid: repeat(5, auto) / auto-flow 1fr; gap: 14px 20px; }
+.levels .lv7 ul { grid: repeat(5, auto) / auto-flow 1fr; gap: 14px 20px; }
+.levels .lv6 { grid-column: 1 / -1; }
+.levels .lv6 ul { grid-template-columns: repeat(3, 1fr); gap: 14px 20px; }
 .levels li { display: grid; }
 .fold { display: flex; flex-direction: column; padding: 10px 14px 12px; background: var(--paper); box-shadow: inset 5px 0 var(--wood), inset -5px 0 var(--wood); color: var(--ink); text-decoration: none; }
 .fold:hover { background: #FFFBF0; }
@@ -526,7 +528,7 @@ mark { background: none; color: var(--seal); }
   .index-story .painting { flex: 0 0 50%; width: 50%; }
   .index-story span { flex: 1; padding: 6px 14px; }
   .levels { grid-template-columns: minmax(0, 1fr); }
-  .levels ul { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .levels ul, .levels .lv6 ul { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
   .cards { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 560px) {
@@ -569,7 +571,7 @@ mark { background: none; color: var(--seal); }
   .way-to ol { gap: 4px 10px; }
   .way-to li { font-size: 16px; gap: 6px; }
   .way-to li:not(:last-child)::after { margin-left: 2px; }
-  .levels ul, .levels section:last-child ul { grid: auto-flow / minmax(0, 1fr); }
+  .levels ul, .levels .lv7 ul, .levels .lv6 ul { grid: auto-flow / minmax(0, 1fr); }
   .pick-level { grid-template-columns: 1fr; }
   .to-games { flex-wrap: wrap; padding: 14px 18px; }
   .to-games i { width: 100%; text-align: center; }

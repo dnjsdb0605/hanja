@@ -47,7 +47,7 @@ export const LOOKALIKES: [string, string][] = [
 ];
 
 /** 자전으로 획순을 다시 확인하기로 한 글자. 획순을 겨루는 놀이에는 내지 않아요. */
-export const UNSURE_ORDER = [...'母長海每右北靑萬學王出有登道'];
+export const UNSURE_ORDER = [...'母長海每右北靑萬學王出有登道書'];
 
 /** 낱말 잇기에 더 넣는 낱말. 글자마다 실린 낱말만으로는 長·女·民처럼 뒤를 잇지 못하는 글자가 많아요. 한자, 소리, 쉬운 뜻 */
 export const CHAIN_WORDS: [string, string, string][] = [

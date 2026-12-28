@@ -1,10 +1,10 @@
 // 급수별 한자표: 고르고, 줄 세우고, 묶어요.
 import { HANJA, ORDER, SCROLLS, level, nameOf } from '../data/scrolls.ts';
-import type { Hanja } from '../data/scrolls.ts';
+import type { Hanja, Level as Grade } from '../data/scrolls.ts';
 import { glyph } from '../data/strokes.ts';
 
 export type Sort = 'order' | 'sound' | 'strokes';
-export type Level = 'all' | '8급' | '7급';
+export type Level = 'all' | Grade;
 export interface Group { name: string; list: Hanja[] }
 
 const FIRST = [...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'];

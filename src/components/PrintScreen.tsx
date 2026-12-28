@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { UNSURE_ORDER } from '../data/games.ts';
-import { ORDER, SCROLLS, byChar, level, nameOf } from '../data/scrolls.ts';
+import { LEVELS, ORDER, SCROLLS, byChar, level, nameOf } from '../data/scrolls.ts';
 import type { Scroll } from '../data/scrolls.ts';
 import { FIT, glyph } from '../data/strokes.ts';
 import { BINGO_SIZES, backOrder, chunk, fitSize, makeBingo } from '../utils/print.ts';
@@ -124,7 +124,7 @@ export function PrintScreen({ scroll }: { scroll: Scroll }) {
         </fieldset>
         <fieldset>
           <legend>어느 폭의 글자로 만들까요?</legend>
-          {['8급', '7급'].map((name) => {
+          {LEVELS.map((name) => {
             const list = OPEN.filter((s) => level(s.id) === name);
             return (
               <div key={name} className="pick-level">

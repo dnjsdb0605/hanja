@@ -1,5 +1,5 @@
 // 획 모양과 획순. strokes/<폭>.json은 Make Me a Hanzi(graphics.txt)에서 그 폭의 글자만 뽑은 것이에요.
-// 우리나라 획순과 다른 글자는 획의 순서만 바꿨어요 (2폭: 母, 長).
+// 우리나라 획순과 다른 글자는 획의 순서만 바꿨어요 (README의 ‘획순 자료’에 모두 적었어요).
 // 사용 조건: Arphic Public License (public/ARPHICPL.TXT). 글자 칸은 1024, 위아래가 뒤집혀 있어요.
 import one from './strokes/1.json' with { type: 'json' };
 import two from './strokes/2.json' with { type: 'json' };
@@ -16,11 +16,12 @@ import twelve from './strokes/12.json' with { type: 'json' };
 import thirteen from './strokes/13.json' with { type: 'json' };
 import fourteen from './strokes/14.json' with { type: 'json' };
 import fifteen from './strokes/15.json' with { type: 'json' };
+import sixteen from './strokes/16.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen } as Record<string, Raw>;
+const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen, ...sixteen } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */

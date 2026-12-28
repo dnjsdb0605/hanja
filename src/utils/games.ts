@@ -1,18 +1,18 @@
 // 놀이마당의 문제를 만들어요. 화면과 상관없는 계산만 있어요.
-import { HANJA, SCROLLS, byChar } from '../data/scrolls.ts';
+import { HANJA, SCROLLS, byChar, level } from '../data/scrolls.ts';
 import type { Pt, Word } from '../data/scrolls.ts';
 import { CHAIN_WORDS, LOOKALIKES, RECIPES, UNSURE_ORDER } from '../data/games.ts';
 import type { Recipe } from '../data/games.ts';
 import { glyph } from '../data/strokes.ts';
 import { shuffle } from './deck.ts';
 
-/** 어떤 글자로 놀지: 8급 50글자, 7급 100글자, 모두 */
+/** 어떤 글자로 놀지: 8급 50글자, 7급 100글자, 모두(6급까지). 6급만 고르는 것은 글자가 더 모이면 더해요 */
 export type Scope = '8' | '7' | 'all';
 
 const OPEN = SCROLLS.filter((s) => s.ready);
 const POOL: Record<Scope, string[]> = {
-  8: OPEN.filter((s) => s.id <= 5).flatMap((s) => s.chars),
-  7: OPEN.filter((s) => s.id > 5).flatMap((s) => s.chars),
+  8: OPEN.filter((s) => level(s.id) === '8급').flatMap((s) => s.chars),
+  7: OPEN.filter((s) => level(s.id) === '7급').flatMap((s) => s.chars),
   all: OPEN.flatMap((s) => s.chars),
 };
 export const pool = (scope: Scope): string[] => POOL[scope];

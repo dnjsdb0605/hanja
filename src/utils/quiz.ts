@@ -23,7 +23,8 @@ export function makeRound(s: Scroll): Question[] {
     const word = Math.random() < 0.5 ? 0 : 1;
     // 낱말에 함께 나오는 글자(大小)는 보기로 내지 않아요.
     const seen = kinds[i] === 'word' ? [...byChar(answer).words[word].hanja] : [answer];
-    const others = shuffle(s.chars.filter((c) => c !== answer && !seen.includes(c))).slice(0, 3);
+    // 뜻이 같은 글자(衣와 服)도 그림이나 뜻으로는 가릴 수 없어서 함께 내지 않아요.
+    const others = shuffle(s.chars.filter((c) => byChar(c).hun !== byChar(answer).hun && !seen.includes(c))).slice(0, 3);
     return { kind: kinds[i], answer, choices: shuffle([answer, ...others]), word };
   });
 }
