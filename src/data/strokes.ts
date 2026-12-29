@@ -21,11 +21,16 @@ import seventeen from './strokes/17.json' with { type: 'json' };
 import eighteen from './strokes/18.json' with { type: 'json' };
 import nineteen from './strokes/19.json' with { type: 'json' };
 import twenty from './strokes/20.json' with { type: 'json' };
+import twentyone from './strokes/21.json' with { type: 'json' };
+import twentytwo from './strokes/22.json' with { type: 'json' };
+import twentythree from './strokes/23.json' with { type: 'json' };
+import twentyfour from './strokes/24.json' with { type: 'json' };
+import twentyfive from './strokes/25.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
 interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen, ...sixteen, ...seventeen, ...eighteen, ...nineteen, ...twenty } as Record<string, Raw>;
+const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen, ...sixteen, ...seventeen, ...eighteen, ...nineteen, ...twenty, ...twentyone, ...twentytwo, ...twentythree, ...twentyfour, ...twentyfive } as Record<string, Raw>;
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */

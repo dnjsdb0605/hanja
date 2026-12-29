@@ -1548,6 +1548,265 @@ export const PICTURES: Record<string, ReactNode> = {
       <path d="M8 34Q50 6 92 34V42H8Z" fill="#4C5F6B" /><path d="M14 42H22V72H14ZM78 42H86V72H78Z" fill="#7A4A2A" /><path d="M20 62H80L98 94H2Z" fill="#E3BF6A" /><path d="M34 62L24 94M50 62V94M66 62L76 94" stroke="#B08A3C" strokeWidth="3" /><path d="M20 62H80L82 67H18ZM5 88H95L98 94H2Z" fill="#D8432B" /><path d="M32 74Q32 70 50 70T68 74Q70 82 50 82T32 74Z" fill="#8E4A8B" />
     </>
   ),
+  // 21폭
+  病: (
+    <>
+      <path d="M4 20H12V94H4Z" fill="#7A4A2A" /><path d="M8 76H96V88H8Z" fill="#B9793F" /><path d="M14 58Q14 50 26 50H40V76H14Z" fill="#FFFDF4" /><path d="M40 52Q70 40 94 58V78H36Z" fill="#5FA3BF" /><path d="M40 52L48 78" stroke="#fff" strokeWidth="6" />
+      <circle cx="30" cy="44" r="16" fill="#F2C9A2" /><path d="M14 42Q14 27 30 27T46 42Q38 40 30 40T14 42Z" fill="#FFFDF4" /><path d="M22 47q3 3 5 0M33 47q3 3 5 0M27 54q3-3 6 0" fill="none" /><path d="M60 28H92Q90 44 76 44T60 28Z" fill="#7A4A2A" /><path d="M70 21q-5-5 0-9t0-8M82 21q-5-5 0-9t0-8" fill="none" stroke="#8F9A9E" strokeWidth="4" />
+    </>
+  ),
+  醫: (
+    <>
+      <path d="M16 66Q50 48 84 66L88 97H12Z" fill="#FFFDF4" /><path d="M42 58L50 74L58 58" fill="none" stroke="#5FA3BF" strokeWidth="5" /><circle cx="50" cy="40" r="20" fill="#F2C9A2" /><path d="M36 48Q50 74 64 48Q50 56 36 48Z" fill="#F4F1E8" /><path d="M43 38v3M57 38v3" strokeWidth="3" />
+      <path d="M36 26L40 6H60L64 26Z" fill="#4C5F6B" /><path d="M20 28Q50 18 80 28Q50 38 20 28Z" fill="#4C5F6B" /><path d="M66 76H92V96H66Z" fill="#B9793F" /><path d="M72 76V70H86V76" fill="none" strokeWidth="4" /><path d="M79 80V92M73 86H85" stroke="#D8432B" strokeWidth="5" />
+    </>
+  ),
+  藥: (
+    <>
+      <path d="M50 26Q30 24 28 4Q48 6 50 26ZM50 26Q52 6 74 4Q72 24 50 26Z" fill="#6FB34F" /><path d="M24 40Q50 22 76 40Z" fill="#FFFDF4" /><path d="M46 28H54V34H46Z" fill="#7A4A2A" /><path d="M14 42H86Q92 70 74 84H26Q8 70 14 42Z" fill="#7A4A2A" /><path d="M86 50H98V60H88Z" fill="#B9793F" /><path d="M10 40H90V48H10Z" fill="#A9673F" />
+      <path d="M30 58H70V74H30Z" fill="#FFF3CF" /><path d="M50 60V72M43 66H57" stroke="#D8432B" strokeWidth="5" /><path d="M24 97Q22 88 32 86Q36 92 42 85Q50 92 58 85Q64 92 70 86Q80 90 74 97Z" fill="#E4822E" />
+    </>
+  ),
+  身: (
+    <>
+      <circle cx="50" cy="16" r="13" fill="#F2C9A2" /><path d="M37 15Q37 2 50 2T63 15Q50 6 37 15Z" fill="#22252A" /><path d="M46 17v1M56 17v1" strokeWidth="3" /><path d="M36 32H60Q78 52 70 72H34Z" fill="#F5C93B" />{tube('M38 38L24 58L40 66', 7, '#F5C93B')}{tube('M42 74V94M60 74V94', 8, '#2F6F8F')}<path d="M82 26V94M76 26H88M76 94H88" stroke="#D8432B" strokeWidth="3" />
+    </>
+  ),
+  體: (
+    <>
+      {tube('M44 40L22 14M56 40L78 14', 7, '#E4822E')}{tube('M44 66L26 94M56 66L74 94', 8, '#2F6F8F')}<path d="M38 36H62L64 68H36Z" fill="#E4822E" /><circle cx="50" cy="22" r="13" fill="#F2C9A2" /><path d="M37 21Q37 8 50 8T63 21Q50 12 37 21Z" fill="#22252A" /><path d="M46 23v1M55 23v1" strokeWidth="3" /><circle cx="21" cy="12" r="5" fill="#F2C9A2" /><circle cx="79" cy="12" r="5" fill="#F2C9A2" /><path d="M6 34q-6 12 0 24M94 34q6 12 0 24" fill="none" stroke="#5FA3BF" strokeWidth="4" />
+    </>
+  ),
+  頭: (
+    <>
+      <path d="M38 78H62V96H38Z" fill="#F2C9A2" /><path d="M20 44Q20 12 50 12T80 44Q80 84 50 84T20 44Z" fill="#F2C9A2" /><path d="M18 46Q14 6 50 6T82 46Q74 26 50 26T18 46Z" fill="#22252A" /><path d="M38 46v5M62 46v5" strokeWidth="5" /><path d="M42 66q8 6 16 0" fill="none" strokeWidth="3" /><path d="M20 48Q10 46 12 56T22 62M80 48Q90 46 88 56T78 62" fill="#F2C9A2" /><path d="M94 6L84 14M97 22H87M80 2L76 6" stroke="#D8432B" strokeWidth="4" />
+    </>
+  ),
+  目: (
+    <>
+      <path d="M4 52Q50 6 96 52Q50 98 4 52Z" fill="#FFFFFF" /><circle cx="50" cy="52" r="22" fill="#8A5A34" /><circle cx="50" cy="52" r="11" fill="#22252A" /><circle cx="57" cy="44" r="5" fill="#fff" stroke="none" /><path d="M16 30L8 20M34 18L30 6M50 14V2M66 18L70 6M84 30L92 20" strokeWidth="4" />
+    </>
+  ),
+  弱: (
+    <>
+      <path d="M8 76Q50 62 92 76Q84 97 50 97T8 76Z" fill="#B9793F" /><path d="M16 84Q50 74 84 84" fill="none" stroke="#7A4A2A" strokeWidth="4" /><ellipse cx="50" cy="58" rx="23" ry="21" fill="#F5C93B" /><circle cx="50" cy="32" r="17" fill="#F5C93B" /><path d="M28 52Q10 46 10 62Q20 72 30 64ZM72 52Q90 46 90 62Q80 72 70 64Z" fill="#F9DD7C" /><path d="M44 36H56L50 44Z" fill="#E4822E" /><path d="M39 28l6 2M61 28l-6 2" strokeWidth="3" /><path d="M46 15q-2-8 4-10M52 15q2-6 8-7" fill="none" strokeWidth="3" /><path d="M76 20Q84 30 76 35Q68 30 76 20Z" fill="#5FA3BF" />
+    </>
+  ),
+  死: (
+    <>
+      <path d="M50 58Q50 34 34 22Q22 16 16 28" fill="none" stroke="#97742E" strokeWidth="6" /><path d="M16 26Q4 36 12 50Q26 46 16 26Z" fill="#C4A96A" /><path d="M42 32Q56 30 58 46Q44 48 42 32Z" fill="#C4A96A" /><path d="M66 56q-4-6 2-9q10 2 6 9Z" fill="#C4A96A" /><path d="M28 64H72L66 94H34Z" fill="#C46A3F" /><path d="M24 56H76V66H24Z" fill="#D98757" /><path d="M78 88q4-7 13-5q-2 9-13 5" fill="#C4A96A" /><path d="M86 14Q94 25 86 31Q78 25 86 14Z" fill="#5FA3BF" />
+    </>
+  ),
+  幸: (
+    <>
+      <path d="M50 92Q48 76 52 60" fill="none" stroke="#4E8A3A" strokeWidth="6" /><path d="M50 46Q20 44 24 20Q40 8 50 26Q60 8 76 20Q80 44 50 46Z" fill="#6FB34F" /><path d="M48 48Q30 30 14 42Q4 60 20 66Q24 82 42 74Q52 62 48 48ZM52 48Q70 30 86 42Q96 60 80 66Q76 82 58 74Q48 62 52 48Z" fill="#8DBA56" /><path d="M50 46L36 26M50 46L64 26M48 52L24 56M52 52L76 56" stroke="#3F7A34" strokeWidth="2" /><path d="M10 12v10M5 17h10M90 8v10M85 13h10M88 84v10M83 89h10" stroke="#E9B43C" strokeWidth="4" />
+    </>
+  ),
+  // 22폭
+  衣: (
+    <>
+      <path d="M50 2Q58 2 56 9L50 14M50 14L12 26M50 14L88 26" fill="none" strokeWidth="4" /><path d="M36 20L3 58L20 74L32 56V74H68V56L80 74L97 58L64 20L50 34Z" fill="#D98BA0" /><path d="M36 20L50 50L64 20" fill="none" stroke="#FFFDF4" strokeWidth="7" /><path d="M50 50Q38 66 42 94M50 50Q62 62 58 86" fill="none" stroke="#D8432B" strokeWidth="6" />
+    </>
+  ),
+  服: (
+    <>
+      <path d="M34 8L4 42L19 56L32 38V46H68V38L81 56L96 42L66 8L50 22Z" fill="#F5C93B" /><path d="M34 8L50 32L66 8" fill="none" stroke="#FFFDF4" strokeWidth="6" /><path d="M32 44H68L90 96H10Z" fill="#D8432B" /><path d="M42 46L34 94M50 46V95M58 46L66 94" strokeWidth="2" /><path d="M50 30Q42 44 46 62M50 30Q58 42 56 56" fill="none" stroke="#5FA3BF" strokeWidth="6" />
+    </>
+  ),
+  美: (
+    <>
+      <path d="M16 97Q18 72 50 72T84 97Z" fill="#D98BA0" /><path d="M20 46Q14 14 50 14T80 46Q82 66 70 74H30Q18 66 20 46Z" fill="#22252A" /><circle cx="50" cy="50" r="23" fill="#F2C9A2" /><path d="M27 46Q34 30 50 28Q66 30 73 46Q60 40 50 30Q40 40 27 46Z" fill="#22252A" /><path d="M40 50q3 3 6 0M54 50q3 3 6 0M44 61q6 5 12 0" fill="none" strokeWidth="3" /><circle cx="35" cy="57" r="3" fill="#E98A8A" stroke="none" /><circle cx="65" cy="57" r="3" fill="#E98A8A" stroke="none" />
+      <circle cx="66" cy="12" r="7" fill="#D8432B" /><circle cx="78" cy="20" r="7" fill="#D8432B" /><circle cx="64" cy="26" r="7" fill="#D8432B" /><circle cx="70" cy="19" r="6" fill="#F5C93B" /><path d="M8 16v12M2 22h12M92 48v10M87 53h10" stroke="#E9B43C" strokeWidth="4" />
+    </>
+  ),
+  黃: (
+    <>
+      <path d="M6 10H94V20H6Z" fill="#7A4A2A" /><path d="M20 14H80V84Q70 96 60 84T40 84T20 84Z" fill="#F5C93B" /><path d="M36 20V84M52 20V82M66 20V84" stroke="#D9A21E" strokeWidth="4" /><path d="M10 34v10M5 39h10M90 60v10M85 65h10" stroke="#E9B43C" strokeWidth="4" />
+    </>
+  ),
+  銀: (
+    <>
+      <circle cx="32" cy="62" r="25" fill="#D5DDE0" /><circle cx="32" cy="62" r="14" fill="#FFFDF4" /><path d="M20 34L32 24L44 34L32 44Z" fill="#F2F6F7" /><circle cx="70" cy="68" r="23" fill="#D5DDE0" /><circle cx="70" cy="68" r="13" fill="#FFFDF4" /><path d="M14 56Q16 46 24 42M54 62Q56 54 62 50" fill="none" stroke="#fff" strokeWidth="4" /><path d="M58 24L94 8L97 16L62 32Z" fill="#D5DDE0" /><circle cx="58" cy="28" r="8" fill="#D5DDE0" /><path d="M12 10v12M6 16h12M88 34v10M83 39h10" stroke="#8CA3AE" strokeWidth="4" />
+    </>
+  ),
+  線: (
+    <>
+      <path d="M8 10H48V22H8ZM8 72H48V84H8Z" fill="#B9793F" /><path d="M12 22H44V72H12Z" fill="#D8432B" /><path d="M12 34L44 29M12 46L44 41M12 58L44 53M12 70L44 65" stroke="#8E2B22" strokeWidth="3" /><path d="M44 66Q60 90 66 60T84 40Q96 44 88 62T74 92" fill="none" strokeWidth="7" /><path d="M44 66Q60 90 66 60T84 40Q96 44 88 62T74 92" fill="none" stroke="#D8432B" strokeWidth="4" /><path d="M74 4L92 34" stroke="#22252A" strokeWidth="6" /><path d="M75 6L91 32" stroke="#D5DDE0" strokeWidth="3" />
+    </>
+  ),
+  表: (
+    <>
+      <path d="M50 6L94 50L50 94L6 50Z" fill="#FFFDF4" /><path d="M50 6L94 50L50 94L6 50L20 36L42 56L36 22Z" fill="#D8432B" /><path d="M20 36L36 22L42 56Z" fill="#F6EEDC" /><circle cx="62" cy="38" r="7" fill="#F5C93B" /><circle cx="74" cy="54" r="7" fill="#F5C93B" /><circle cx="54" cy="70" r="7" fill="#F5C93B" /><path d="M70 14Q84 6 92 18M84 20L93 20L93 10" fill="none" stroke="#5FA3BF" strokeWidth="4" />
+    </>
+  ),
+  形: (
+    <>
+      <circle cx="27" cy="27" r="20" fill="#D8432B" /><path d="M54 8H92V46H54Z" fill="#F5C93B" /><path d="M27 54L48 92H6Z" fill="#5FA3BF" /><path d="M73 52L79 66L94 67L82 77L86 92L73 84L60 92L64 77L52 67L67 66Z" fill="#6FB34F" />
+    </>
+  ),
+  用: (
+    <>
+      <path d="M54 6L60 50L50 60L42 52Z" fill="#D5DDE0" /><path d="M30 10L58 50L50 60L40 56Z" fill="#D5DDE0" /><circle cx="50" cy="54" r="4" fill="#8F9A9E" /><path d="M44 56Q24 58 22 76T38 90Q52 84 50 62M54 60Q74 58 78 74T64 92Q48 88 50 62" fill="none" strokeWidth="11" /><path d="M44 56Q24 58 22 76T38 90Q52 84 50 62M54 60Q74 58 78 74T64 92Q48 88 50 62" fill="none" stroke="#D8432B" strokeWidth="6" /><path d="M84 6H96V94H84Z" fill="#E3BF6A" /><path d="M84 18H90M84 32H92M84 46H90M84 60H92M84 74H90" strokeWidth="3" />
+    </>
+  ),
+  作: (
+    <>
+      <path d="M8 96Q8 60 32 58T56 96Z" fill="#5FA3BF" /><circle cx="32" cy="38" r="19" fill="#F2C9A2" /><path d="M13 36Q12 17 32 17T51 36Q42 26 32 24Q22 26 13 36Z" fill="#22252A" /><path d="M32 40v2M42 40v2M34 49q4 3 7 0" fill="none" strokeWidth="3" /><path d="M52 64L94 58L97 92L58 96Z" fill="#F5C93B" /><path d="M60 72L90 68" stroke="#D8432B" strokeWidth="4" strokeDasharray="6 5" />{tube('M42 72L62 78', 8, '#5FA3BF')}<circle cx="66" cy="78" r="6" fill="#F2C9A2" /><path d="M68 76L90 30" strokeWidth="4" /><path d="M88 34Q70 20 76 6T96 12" fill="none" stroke="#D8432B" strokeWidth="3" />
+    </>
+  ),
+  // 23폭
+  讀: (
+    <>
+      <circle cx="50" cy="32" r="22" fill="#F2C9A2" /><path d="M28 30Q26 8 50 8T72 30Q62 20 50 18Q38 20 28 30Z" fill="#22252A" /><path d="M40 34v3M60 34v3" strokeWidth="4" /><ellipse cx="50" cy="46" rx="5" ry="4" fill="#D8432B" /><path d="M20 97Q22 62 50 60T80 97Z" fill="#6FB34F" /><path d="M6 60Q28 52 50 64Q72 52 94 60V90Q72 82 50 94Q28 82 6 90Z" fill="#FFFDF4" /><path d="M50 64V94M16 68L38 72M16 78L38 82M62 72L84 68M62 82L84 78" strokeWidth="3" /><path d="M80 34q6-6 0-12M88 40q12-12 0-24" fill="none" stroke="#5FA3BF" strokeWidth="4" />
+    </>
+  ),
+  章: (
+    <>
+      <path d="M8 4H92V14H8ZM8 86H92V96H8Z" fill="#7A4A2A" /><path d="M16 14H84V86H16Z" fill="#FFFDF4" /><path d="M72 24V72M58 24V76M44 24V70M30 24V56" strokeWidth="5" strokeDasharray="9 5" /><path d="M23 62H38V77H23Z" fill="#D8432B" />
+    </>
+  ),
+  言: (
+    <>
+      <path d="M12 6H88Q96 6 96 16V44Q96 52 88 52H60L50 64L42 52H12Q4 52 4 44V16Q4 6 12 6Z" fill="#FFFDF4" /><path d="M20 20H80M20 34H62" stroke="#5FA3BF" strokeWidth="6" /><path d="M22 76Q36 64 50 71Q64 64 78 76Q66 96 50 96T22 76Z" fill="#D8432B" /><path d="M28 77Q50 84 72 77Q50 72 28 77Z" fill="#fff" />
+    </>
+  ),
+  訓: (
+    <>
+      {teacher}{tube('M42 70L58 52', 6, '#8E2B22')}<path d="M58 54L92 18" strokeWidth="5" />{guy(76, 96, 0.85, '#F5C93B')}<path d="M62 4H98V30H62Z" fill="#FFFDF4" /><path d="M70 12H90M70 21H84" strokeWidth="3" />
+    </>
+  ),
+  習: (
+    <>
+      <path d="M44 34Q28 2 6 8Q8 38 38 48ZM56 34Q72 2 94 8Q92 38 62 48Z" fill="#8CC4DA" /><path d="M16 14Q24 30 38 40M84 14Q76 30 62 40" fill="none" /><ellipse cx="50" cy="56" rx="19" ry="23" fill="#5FA3BF" /><circle cx="43" cy="46" r="3" fill="#22252A" /><circle cx="57" cy="46" r="3" fill="#22252A" /><path d="M45 53H55L50 61Z" fill="#F5C93B" /><path d="M44 78V88M56 78V88" stroke="#E4822E" strokeWidth="4" /><path d="M6 90H94" stroke="#8A5A34" strokeWidth="8" /><path d="M10 54q-6 8 0 16M90 54q6 8 0 16" fill="none" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  題: (
+    <>
+      <path d="M12 6H76V94H12Z" fill="#FFFDF4" /><path d="M20 14H68V28H20Z" fill="#F5C93B" /><path d="M28 21H60" strokeWidth="4" /><path d="M32 48Q32 38 44 38T56 48Q56 54 44 60V66M44 77v.1" fill="none" stroke="#D8432B" strokeWidth="8" /><path d="M84 28L96 32L82 82L74 88L73 78Z" fill="#6FB34F" /><path d="M74 88L73 78L80 81Z" fill="#22252A" />
+    </>
+  ),
+  第: (
+    <>
+      <path d="M2 12H98" stroke="#7A4A2A" strokeWidth="7" /><path d="M18 14V26M50 14V26M82 14V26" strokeWidth="3" /><path d="M6 26H30V88H6ZM38 26H62V88H38ZM70 26H94V88H70Z" fill="#E3BF6A" /><circle cx="18" cy="56" r="5" fill="#D8432B" /><circle cx="50" cy="48" r="5" fill="#D8432B" /><circle cx="50" cy="64" r="5" fill="#D8432B" /><circle cx="82" cy="42" r="5" fill="#D8432B" /><circle cx="82" cy="57" r="5" fill="#D8432B" /><circle cx="82" cy="72" r="5" fill="#D8432B" />
+    </>
+  ),
+  科: (
+    <>
+      <path d="M10 70H78V92H10Z" fill="#D8432B" /><path d="M16 48H84V70H16Z" fill="#5FA3BF" /><path d="M8 26H74V48H8Z" fill="#6FB34F" /><path d="M20 70V92M26 48V70M18 26V48" stroke="#fff" strokeWidth="5" /><path d="M48 76V88M42 82H54M52 54L64 65M64 54L52 65" stroke="#fff" strokeWidth="4" /><circle cx="46" cy="37" r="6" fill="#F5C93B" /><path d="M80 4H92M83 4V18L72 38Q72 44 80 44H94Q100 44 98 38L89 18V4" fill="#E4F1F5" /><path d="M77 32H95L98 40Q96 44 90 44H80Q72 44 74 38Z" fill="#8E4A8B" />
+    </>
+  ),
+  級: (
+    <>
+      <path d="M2 96V78H26V60H50V42H74V24H98V96Z" fill="#CFC7B4" /><path d="M26 78V94M50 60V94M74 42V94" strokeWidth="2" />{guy(38, 60, 0.75, '#F5C93B')}<path d="M86 24V2" strokeWidth="4" /><path d="M86 3L66 9L86 15Z" fill="#D8432B" /><path d="M6 60L20 46M12 44L21 45L21 54" fill="none" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  意: (
+    <>
+      <path d="M30 8Q40 -2 52 6Q68 0 74 12Q90 14 88 28Q90 44 72 44H28Q10 44 14 28Q12 12 30 8Z" fill="#FFFDF4" /><path d="M50 40Q32 28 36 18Q44 10 50 20Q56 10 64 18Q68 28 50 40Z" fill="#D8432B" /><circle cx="38" cy="52" r="4" fill="#FFFDF4" /><circle cx="50" cy="74" r="17" fill="#F2C9A2" /><path d="M33 72Q32 55 50 55T67 72Q60 64 50 62Q40 64 33 72Z" fill="#22252A" /><path d="M42 74q3-3 6 0M53 74q3-3 6 0M46 83q4 3 8 0" fill="none" /><path d="M28 98Q32 90 50 90T72 98Z" fill="#5FA3BF" />
+    </>
+  ),
+  // 24폭
+  音: (
+    <>
+      <path d="M22 56Q8 50 10 36Q18 22 34 28Q52 34 54 54Q50 72 36 70Z" fill="#F5C93B" /><circle cx="26" cy="42" r="3" fill="#22252A" /><path d="M10 38L-1 32L8 47Z" fill="#E4822E" transform="translate(2 0)" /><path d="M50 50Q74 40 82 56Q66 74 40 70Z" fill="#E9B43C" /><path d="M36 70V84M46 69V84" stroke="#E4822E" strokeWidth="4" /><path d="M4 88H96" stroke="#8A5A34" strokeWidth="8" /><path d="M62 28V6L84 2V24" fill="none" strokeWidth="5" /><ellipse cx="56" cy="29" rx="7" ry="5" fill="#D8432B" /><ellipse cx="78" cy="25" rx="7" ry="5" fill="#D8432B" />
+    </>
+  ),
+  樂: (
+    <>
+      <path d="M10 20Q0 46 10 72L44 56V36ZM90 20Q100 46 90 72L56 56V36Z" fill="#D8432B" /><path d="M44 36H56V56H44Z" fill="#F5C93B" /><ellipse cx="10" cy="46" rx="8" ry="28" fill="#FFFDF4" /><ellipse cx="90" cy="46" rx="8" ry="28" fill="#FFFDF4" /><path d="M16 24L84 68M16 68L84 24" stroke="#FFFDF4" strokeWidth="3" /><path d="M20 92L42 74M80 92L60 74" stroke="#B9793F" strokeWidth="6" /><path d="M50 18V4M34 20L28 8M66 20L72 8" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  聞: (
+    <>
+      <circle cx="56" cy="50" r="32" fill="#F2C9A2" /><path d="M26 42Q26 12 58 12T90 50Q82 30 58 30Q40 30 26 42Z" fill="#22252A" /><path d="M58 50v4M76 50v4M62 66q6 5 12 0" fill="none" strokeWidth="4" /><path d="M34 44Q14 36 14 56T34 70Z" fill="#F2C9A2" /><path d="M30 50Q20 50 24 62" fill="none" strokeWidth="3" /><path d="M4 74Q10 88 24 84L36 72Q30 66 20 72Z" fill="#F2C9A2" /><path d="M10 26Q2 36 4 46M18 16Q10 20 6 26" fill="none" stroke="#5FA3BF" strokeWidth="5" /><path d="M30 98Q34 84 56 84T84 98Z" fill="#F5C93B" />
+    </>
+  ),
+  感: (
+    <>
+      <circle cx="50" cy="36" r="27" fill="#F2C9A2" /><path d="M23 34Q20 6 50 6T77 34Q66 22 50 20Q34 22 23 34Z" fill="#22252A" /><path d="M34 38q4-5 8 0M58 38q4-5 8 0" fill="none" strokeWidth="4" /><path d="M42 49Q50 60 58 49Z" fill="#D8432B" /><path d="M34 45q-5 8 0 10q5-2 0-10M66 45q-5 8 0 10q5-2 0-10" fill="#5FA3BF" /><path d="M50 97Q24 84 28 72Q36 60 50 74Q64 60 72 72Q76 84 50 97Z" fill="#D8432B" /><path d="M16 66L6 60M14 80H2M84 66L94 60M86 80H98" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  和: (
+    <>
+      {guy(26, 86, 1.15, '#F5C93B')}{guy(74, 86, 1.15, '#D98BA0')}{tube('M38 50L50 58L62 50', 6, '#F2C9A2')}<path d="M50 24Q38 16 41 8Q46 3 50 10Q54 3 59 8Q62 16 50 24Z" fill="#D8432B" /><path d="M2 90H98V97H2Z" fill="#8DBA56" />
+    </>
+  ),
+  才: (
+    <>
+      <path d="M22 14Q54 2 86 14Q70 28 54 28T22 14Z" fill="#FFFDF4" /><path d="M36 15Q54 8 72 15" fill="none" stroke="#5FA3BF" strokeWidth="4" /><path d="M54 28V62" stroke="#B9793F" strokeWidth="6" /><path d="M12 24Q6 14 14 6M94 24Q100 14 94 4" fill="none" stroke="#E4822E" strokeWidth="4" />{tube('M46 74L54 60', 6, '#6FB34F')}{guy(42, 98, 0.75, '#6FB34F')}
+    </>
+  ),
+  術: (
+    <>
+      <path d="M8 60V96M92 60V96" stroke="#8A5A34" strokeWidth="8" /><path d="M4 62Q50 72 96 62" fill="none" stroke="#E9B43C" strokeWidth="5" />{tube('M45 50L38 66M55 50L62 66', 5, '#FFFDF4')}{tube('M42 32L18 28M58 32L82 26', 5, '#D8432B')}<path d="M40 28H60L62 52H38Z" fill="#D8432B" /><circle cx="50" cy="17" r="11" fill="#F2C9A2" /><path d="M39 16Q39 5 50 5T61 16Q50 9 39 16Z" fill="#22252A" /><path d="M46 18v1M54 18v1" strokeWidth="3" /><path d="M82 26L74 6L98 12Z" fill="#F5C93B" />
+    </>
+  ),
+  童: (
+    <>
+      <circle cx="42" cy="34" r="23" fill="#F2C9A2" /><path d="M19 32Q18 10 42 10T65 32Q54 24 42 22Q30 24 19 32Z" fill="#22252A" /><circle cx="18" cy="18" r="8" fill="#22252A" /><circle cx="66" cy="18" r="8" fill="#22252A" /><path d="M34 36v3M50 36v3M36 46q6 5 12 0" fill="none" strokeWidth="4" /><path d="M24 60H60L68 90H16Z" fill="#F5C93B" />{tube('M30 90V97M54 90V97', 7, '#2F6F8F')}{tube('M60 66L78 60', 6, '#F5C93B')}<path d="M82 36V80" stroke="#B9793F" strokeWidth="4" /><path d="M82 36L82 16L96 26ZM82 36L99 40L92 52ZM82 36L80 54L68 48ZM82 36L66 34L72 20Z" fill="#D8432B" />
+    </>
+  ),
+  特: (
+    <>
+      <circle cx="18" cy="60" r="13" fill="#D5DDE0" /><circle cx="82" cy="60" r="13" fill="#D5DDE0" /><circle cx="18" cy="86" r="10" fill="#D5DDE0" /><circle cx="82" cy="86" r="10" fill="#D5DDE0" /><path d="M50 6L62 32L92 36L70 56L76 86L50 71L24 86L30 56L8 36L38 32Z" fill="#F5C93B" /><path d="M42 46v5M58 46v5M43 59q7 6 14 0" fill="none" strokeWidth="4" /><path d="M14 8v12M8 14h12M88 8v12M82 14h12" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  集: (
+    <>
+      <path d="M46 56H56L60 97H42Z" fill="#8A5A34" /><path d="M50 62L10 50M52 66L92 54" stroke="#8A5A34" strokeWidth="8" /><path d="M50 58V34" stroke="#8A5A34" strokeWidth="7" />{[[20, 38, '#F5C93B'], [42, 22, '#5FA3BF'], [72, 40, '#D8432B'], [88, 40, '#6FB34F']].map(([x, y, f]) => <g key={x}><path d={`M${+x - 12} ${+y + 2}Q${+x - 10} ${+y - 14} ${+x + 2} ${+y - 10}Q${+x + 12} ${+y - 4} ${+x + 11} ${+y + 12}Q${+x - 8} ${+y + 14} ${+x - 12} ${+y + 2}Z`} fill={`${f}`} /><path d={`M${+x - 3} ${+y - 3}v1`} strokeWidth="4" /><path d={`M${+x - 11} ${+y - 3}l-6 4 6 2Z`} fill="#E4822E" /></g>)}
+    </>
+  ),
+  // 25폭
+  強: (
+    <>
+      <path d="M12 96V74Q10 50 24 40L30 14Q32 4 44 8L54 14Q58 22 50 26L42 30L44 46Q56 30 74 38Q94 48 90 70Q84 92 56 96Z" fill="#F2C9A2" /><path d="M52 44Q56 54 50 62M42 16L48 26" fill="none" strokeWidth="3" /><path d="M8 82H54V98H8Z" fill="#D8432B" /><path d="M72 26L78 12M84 32L96 22M94 46L100 44" stroke="#E4822E" strokeWidth="5" />
+    </>
+  ),
+  勇: (
+    <>
+      <path d="M34 44Q8 60 10 92L36 84Z" fill="#D8432B" /><path d="M66 44Q92 60 90 92L64 84Z" fill="#D8432B" />{tube('M42 76L36 96M58 76L64 96', 8, '#2F6F8F')}{tube('M38 50L24 64L36 70M62 50L76 64L64 70', 7, '#5FA3BF')}<path d="M36 44H64L62 78H38Z" fill="#5FA3BF" /><circle cx="50" cy="26" r="19" fill="#F2C9A2" /><path d="M31 24Q30 4 50 4T69 24Q60 12 50 12T31 24Z" fill="#22252A" /><path d="M31 18H69V24H31Z" fill="#D8432B" /><path d="M40 29v3M59 29v3M36 25l8 1M64 25l-8 1M44 38q6 4 12 0" fill="none" strokeWidth="3" />
+    </>
+  ),
+  勝: (
+    <>
+      <path d="M26 14Q6 10 8 28Q10 44 30 46M74 14Q94 10 92 28Q90 44 70 46" fill="none" strokeWidth="8" /><path d="M26 14Q6 10 8 28Q10 44 30 46M74 14Q94 10 92 28Q90 44 70 46" fill="none" stroke="#E9B43C" strokeWidth="4" /><path d="M24 6H76Q78 50 56 60V74H44V60Q22 50 24 6Z" fill="#F5C93B" /><path d="M34 14Q34 34 42 46" fill="none" stroke="#fff" strokeWidth="5" /><path d="M32 74H68V82H32Z" fill="#E9B43C" /><path d="M22 82H78V96H22Z" fill="#7A4A2A" /><path d="M52 16L56 25L66 26L58 32L61 41L52 36L44 41L46 32L39 26L48 25Z" fill="#D8432B" />
+    </>
+  ),
+  戰: (
+    <>
+      <path d="M2 84Q50 72 98 84V97H2Z" fill="#E9D3A0" />{tube('M34 58L20 72L24 88M36 60L44 74L38 88', 8, '#F2C9A2')}{tube('M66 58L80 72L76 88M64 60L56 74L62 88', 8, '#F2C9A2')}<path d="M24 36Q34 26 50 38L46 60H26Z" fill="#5FA3BF" /><path d="M76 36Q66 26 50 38L54 60H74Z" fill="#D8432B" />{tube('M36 42L62 56M64 42L38 56', 6, '#F2C9A2')}<circle cx="36" cy="22" r="13" fill="#F2C9A2" /><circle cx="64" cy="22" r="13" fill="#F2C9A2" /><path d="M23 20Q22 6 36 6T49 18Q36 10 23 20ZM51 18Q52 6 64 6T77 20Q64 10 51 18Z" fill="#22252A" /><path d="M42 22v2M58 22v2" strokeWidth="3" /><path d="M8 20L2 14M10 34H2M92 20L98 14M90 34H98" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  失: (
+    <>
+      <path d="M16 2H44L62 26Q66 36 56 36L42 26V34Q36 42 30 32Q22 36 20 26Q12 22 16 2Z" fill="#F2C9A2" /><path d="M10 -4H50V8H10Z" fill="#5FA3BF" /><path d="M50 46V56M34 44V52M66 44V52" stroke="#8F9A9E" strokeWidth="4" /><path d="M38 66L50 94L64 64Z" fill="#D9A567" transform="rotate(20 50 80)" /><circle cx="56" cy="64" r="12" fill="#D98BA0" /><path d="M78 88q8-6 14 2M14 90q8-6 14 2" fill="none" strokeWidth="3" /><path d="M80 14Q74 4 84 4T92 16Q92 22 84 24M84 33v.1" fill="none" stroke="#D8432B" strokeWidth="5" />
+    </>
+  ),
+  球: (
+    <>
+      <circle cx="54" cy="44" r="38" fill="#FFFDF4" /><path d="M54 26L70 38L64 56H44L38 38Z" fill="#22252A" /><path d="M54 26V7M70 38L90 32M64 56L76 74M44 56L32 74M38 38L18 32" strokeWidth="4" /><path d="M44 8L54 14L64 8M90 30V52L84 64M18 30V52L24 64M36 78L54 74L72 78" fill="none" strokeWidth="4" /><path d="M8 94H90" stroke="#6FB34F" strokeWidth="6" /><path d="M4 70L14 62M2 84L16 76" stroke="#5FA3BF" strokeWidth="4" />
+    </>
+  ),
+  運: (
+    <>
+      <path d="M34 20H58V44H34Z" fill="#D9A567" /><path d="M60 8H86V44H60Z" fill="#B9793F" /><path d="M46 20V44M73 8V44" stroke="#7A4A2A" strokeWidth="3" /><path d="M28 44H94V54H28Z" fill="#7A4A2A" /><path d="M94 48L100 38" strokeWidth="6" /><circle cx="60" cy="64" r="17" fill="#E3BF6A" /><circle cx="60" cy="64" r="5" fill="#7A4A2A" /><path d="M60 48V80M44 64H76" strokeWidth="3" />{way}<path d="M10 22H26M6 34H22" stroke="#5FA3BF" strokeWidth="4" />
+    </>
+  ),
+  功: (
+    <>
+      <path d="M28 2H46L56 42H42ZM72 2H54L44 42H58Z" fill="#5FA3BF" /><circle cx="50" cy="66" r="29" fill="#F5C93B" /><circle cx="50" cy="66" r="20" fill="#E9B43C" /><path d="M50 50L55 61L67 62L58 70L61 81L50 75L39 81L42 70L33 62L45 61Z" fill="#FFFDF4" /><path d="M12 48L4 42M10 66H0M88 48L96 42M90 66H100" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  番: (
+    <>
+      {guy(20, 72, 0.95, '#D8432B')}{guy(50, 72, 0.95, '#F5C93B')}{guy(80, 72, 0.95, '#5FA3BF')}<path d="M4 74H34V96H4ZM36 74H64V96H36ZM66 74H96V96H66Z" fill="#FFFDF4" /><circle cx="19" cy="85" r="4" fill="#D8432B" /><circle cx="45" cy="85" r="4" fill="#D8432B" /><circle cx="55" cy="85" r="4" fill="#D8432B" /><circle cx="73" cy="85" r="4" fill="#D8432B" /><circle cx="81" cy="85" r="4" fill="#D8432B" /><circle cx="89" cy="85" r="4" fill="#D8432B" /><path d="M88 6H12M20 0L10 6L20 13" fill="none" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
+  等: (
+    <>
+      <path d="M8 4L16 26L-1 20Z" fill="#F5C93B" transform="translate(4 0)" />{[[22, 40, '#D8432B'], [50, 34, '#5FA3BF'], [78, 40, '#6FB34F'], [34, 62, '#F5C93B'], [66, 62, '#D98BA0']].map(([x, y, f]) => <g key={x}><path d={`M${+x - 16} ${+y + 34}Q${+x - 16} ${+y + 12} ${x} ${+y + 12}T${+x + 16} ${+y + 34}Z`} fill={`${f}`} /><circle cx={x} cy={y} r="13" fill="#F2C9A2" /><path d={`M${+x - 13} ${+y - 1}Q${+x - 13} ${+y - 14} ${x} ${+y - 14}T${+x + 13} ${+y - 1}Q${x} ${+y - 9} ${+x - 13} ${+y - 1}Z`} fill="#22252A" /><path d={`M${+x - 5} ${+y + 1}v1M${+x + 5} ${+y + 1}v1M${+x - 3} ${+y + 7}q3 3 6 0`} fill="none" strokeWidth="3" /></g>)}<path d="M50 14V4M34 16L30 8M66 16L70 8" stroke="#E4822E" strokeWidth="4" />
+    </>
+  ),
 };
 
 /** 뜻을 나타내는 그림. label이 없으면 꾸밈 그림으로 봐요. */

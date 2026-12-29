@@ -38,3 +38,13 @@ export const Woman = ({ coat, skirt }: { coat: string; skirt: string }) => (
     <path className="d" d="M-9-109L2-94L10-109M2-94L8-66" fill="none" stroke="#F6EEDC" strokeWidth="5" />
   </>
 );
+
+/** 팔까지 그린 사람. (x, y)는 발밑, left와 right는 손의 자리예요. */
+type Hand = [number, number];
+const arms = (coat: string, left: Hand, right: Hand) => <>{limb(-22, -98, ...left, 14, coat)}{hand(...left)}{limb(22, -98, ...right, 14, coat)}{hand(...right)}</>;
+export const man = (x: number, y: number, s: number, coat: string, pants: string, hair: string, left: Hand = [-36, -62], right: Hand = [36, -62]) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><Man coat={coat} pants={pants} />{arms(coat, left, right)}{head(0, -130, hair)}</g>
+);
+export const woman = (x: number, y: number, s: number, coat: string, skirt: string, left: Hand = [-36, -66], right: Hand = [36, -66]) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}><Woman coat={coat} skirt={skirt} />{arms(coat, left, right)}{head(0, -130, PARTED)}</g>
+);

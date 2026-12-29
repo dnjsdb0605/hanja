@@ -23,6 +23,11 @@ import { FORK, SEVENTEEN } from './paintings/17.tsx';
 import { ORCHARD, EIGHTEEN } from './paintings/18.tsx';
 import { SNOWFIELD, NINETEEN } from './paintings/19.tsx';
 import { INN, TWENTY } from './paintings/20.tsx';
+import { PHARMACY, TWENTYONE } from './paintings/21.tsx';
+import { SILK, TWENTYTWO } from './paintings/22.tsx';
+import { SEOWON, TWENTYTHREE } from './paintings/23.tsx';
+import { STAGE, TWENTYFOUR } from './paintings/24.tsx';
+import { RING, TWENTYFIVE } from './paintings/25.tsx';
 
 /** base는 글자가 아닌 바탕 그림이에요. 그 폭의 첫 도장을 찍으면 색이 살아나요. */
 export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
@@ -46,6 +51,11 @@ export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   18: { base: ORCHARD, pieces: EIGHTEEN },
   19: { base: SNOWFIELD, pieces: NINETEEN },
   20: { base: INN, pieces: TWENTY },
+  21: { base: PHARMACY, pieces: TWENTYONE },
+  22: { base: SILK, pieces: TWENTYTWO },
+  23: { base: SEOWON, pieces: TWENTYTHREE },
+  24: { base: STAGE, pieces: TWENTYFOUR },
+  25: { base: RING, pieces: TWENTYFIVE },
 };
 
 /** 모두 살아난 그림. 1200×560 칸 안에 그려요. */
