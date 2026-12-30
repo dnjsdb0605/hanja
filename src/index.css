@@ -611,3 +611,6 @@ mark { background: none; color: var(--seal); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+/* 나머지 화면을 받는 동안 */
+.loading { padding: 64px 20px; text-align: center; font-size: 20px; }

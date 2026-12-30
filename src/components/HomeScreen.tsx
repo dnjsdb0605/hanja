@@ -53,6 +53,7 @@ export function HomeScreen({ scroll: s, progress }: { scroll: Scroll; progress: 
               마무리 퀴즈
               <Stars n={progress.stars[s.id] ?? 0} />
             </a>
+            {!next && s.id === SCROLLS.at(-1)!.id && <a className="button" href="#/story/3">끝맺는 이야기</a>}
             {!next && <a className="button" href={`#/keep/${s.id}`}>그림 저장·인쇄</a>}
             <a className="button" href={`#/match/${s.id}`}>짝 맞추기</a>
             <a className="button" href={`#/rain/${s.id}`}>먹방울 받기</a>

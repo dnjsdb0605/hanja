@@ -28,6 +28,11 @@ import { SILK, TWENTYTWO } from './paintings/22.tsx';
 import { SEOWON, TWENTYTHREE } from './paintings/23.tsx';
 import { STAGE, TWENTYFOUR } from './paintings/24.tsx';
 import { RING, TWENTYFIVE } from './paintings/25.tsx';
+import { KINHOUSE, TWENTYSIX } from './paintings/26.tsx';
+import { MAPTABLE, TWENTYSEVEN } from './paintings/27.tsx';
+import { WATERSIDE, TWENTYEIGHT } from './paintings/28.tsx';
+import { NIGHT, TWENTYNINE } from './paintings/29.tsx';
+import { FEAST, THIRTY } from './paintings/30.tsx';
 
 /** base는 글자가 아닌 바탕 그림이에요. 그 폭의 첫 도장을 찍으면 색이 살아나요. */
 export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
@@ -56,6 +61,11 @@ export const SCENES: Record<number, { base?: ReactNode; pieces: Piece[] }> = {
   23: { base: SEOWON, pieces: TWENTYTHREE },
   24: { base: STAGE, pieces: TWENTYFOUR },
   25: { base: RING, pieces: TWENTYFIVE },
+  26: { base: KINHOUSE, pieces: TWENTYSIX },
+  27: { base: MAPTABLE, pieces: TWENTYSEVEN },
+  28: { base: WATERSIDE, pieces: TWENTYEIGHT },
+  29: { base: NIGHT, pieces: TWENTYNINE },
+  30: { base: FEAST, pieces: THIRTY },
 };
 
 /** 모두 살아난 그림. 1200×560 칸 안에 그려요. */

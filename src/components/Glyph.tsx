@@ -1,4 +1,4 @@
-import { FIT, glyph } from '../data/strokes.ts';
+import { FIT, glyph, hasStrokes } from '../data/strokes.ts';
 
 /** 붓글씨 모양 한자. 획 자료로 그려서 어느 기기에서나 똑같이 보여요. */
 export function Glyph({ char, label }: { char: string; label?: string }) {
@@ -9,8 +9,9 @@ export function Glyph({ char, label }: { char: string; label?: string }) {
   );
 }
 
+/** 획을 아직 받지 못한 글자는 빈자리로 두고, 받으면 다시 그려요. */
 export const GlyphPaths = ({ char }: { char: string }) => (
-  <g transform={FIT}>{glyph(char).outlines.map((d, i) => <path key={i} d={d} />)}</g>
+  <g transform={FIT}>{hasStrokes(char) && glyph(char).outlines.map((d, i) => <path key={i} d={d} />)}</g>
 );
 
 /** 빨간 도장. pale: 오래 쓰지 않아서 흐려졌어요 */

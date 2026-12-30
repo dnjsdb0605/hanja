@@ -16,21 +16,16 @@ import twelve from './strokes/12.json' with { type: 'json' };
 import thirteen from './strokes/13.json' with { type: 'json' };
 import fourteen from './strokes/14.json' with { type: 'json' };
 import fifteen from './strokes/15.json' with { type: 'json' };
-import sixteen from './strokes/16.json' with { type: 'json' };
-import seventeen from './strokes/17.json' with { type: 'json' };
-import eighteen from './strokes/18.json' with { type: 'json' };
-import nineteen from './strokes/19.json' with { type: 'json' };
-import twenty from './strokes/20.json' with { type: 'json' };
-import twentyone from './strokes/21.json' with { type: 'json' };
-import twentytwo from './strokes/22.json' with { type: 'json' };
-import twentythree from './strokes/23.json' with { type: 'json' };
-import twentyfour from './strokes/24.json' with { type: 'json' };
-import twentyfive from './strokes/25.json' with { type: 'json' };
 import type { Pt } from './scrolls.ts';
 import { resample } from '../utils/shape.ts';
 
-interface Raw { strokes: string[]; medians: number[][][] }
-const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen, ...sixteen, ...seventeen, ...eighteen, ...nineteen, ...twenty, ...twentyone, ...twentytwo, ...twentythree, ...twentyfour, ...twentyfive } as Record<string, Raw>;
+export interface Raw { strokes: string[]; medians: number[][][] }
+const RAW = { ...one, ...two, ...three, ...four, ...five, ...six, ...seven, ...eight, ...nine, ...ten, ...eleven, ...twelve, ...thirteen, ...fourteen, ...fifteen } as Record<string, Raw>;
+
+/** 둘째 두루마리(16폭부터)의 획을 더해요. strokes-more.ts가 불러요. */
+export const addStrokes = (more: Record<string, Raw>) => { Object.assign(RAW, more); };
+/** 이 글자의 획을 벌써 받았나요? */
+export const hasStrokes = (c: string) => Object.hasOwn(RAW, c);
 
 export interface Glyph {
   /** 획마다 붓글씨 테두리 (1024 칸) */
