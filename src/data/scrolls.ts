@@ -5057,7 +5057,8 @@ export const currentScroll = (seals: Record<string, number>): Scroll => {
   return open.find((s) => s.chars.some((c) => !seals[c])) ?? open.at(-1)!;
 };
 
-export const byChar = (c: string): Hanja => HANJA.find((h) => h.char === c)!;
+const BY_CHAR = new Map(HANJA.map((h) => [h.char, h]));
+export const byChar = (c: string): Hanja => BY_CHAR.get(c)!;
 /** 날 일 */
 export const nameOf = (h: Hanja): string => `${h.hun} ${h.eum}`;
 /** 받침에 맞는 말을 붙여요. josa('큰 대', '이', '가') → '큰 대가' */

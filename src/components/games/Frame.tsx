@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { byChar, nameOf } from '../../data/scrolls.ts';
-import type { Scope } from '../../utils/games.ts';
+import type { Scope, SumScope } from '../../utils/games.ts';
 import { Glyph } from '../Glyph.tsx';
 import { Ddorok } from '../pictures.tsx';
 
@@ -26,13 +26,16 @@ export function Title({ children, className }: { children: ReactNode; className?
   return <h1 ref={ref} tabIndex={-1} className={className}>{children}</h1>;
 }
 
-const SCOPES: [Scope, string][] = [['8', '8급 글자로'], ['7', '7급 글자로'], ['all', '모두 섞어서']];
+const SCOPES: [Scope, string][] = [['8', '8급 글자로'], ['7', '7급 글자로'], ['6', '6급 글자로'], ['all', '모두 섞어서']];
+const SUMS: [SumScope, string][] = [['7', '8급·7급 글자로'], ['6', '6급 글자로'], ['all', '모두 섞어서']];
 /** 어떤 글자로 놀지 고르면 바로 시작해요 */
-export const Scopes = ({ onStart }: { onStart: (s: Scope) => void }) => (
+const Buttons = <T extends string>({ list, onStart }: { list: [T, string][]; onStart: (s: T) => void }) => (
   <div className="actions">
-    {SCOPES.map(([id, name], i) => <button key={id} type="button" className={i ? 'button' : 'main-button'} onClick={() => onStart(id)}>{name}</button>)}
+    {list.map(([id, name], i) => <button key={id} type="button" className={i ? 'button' : 'main-button'} onClick={() => onStart(id)}>{name}</button>)}
   </div>
 );
+export const Scopes = ({ onStart }: { onStart: (s: Scope) => void }) => <Buttons list={SCOPES} onStart={onStart} />;
+export const SumScopes = ({ onStart }: { onStart: (s: SumScope) => void }) => <Buttons list={SUMS} onStart={onStart} />;
 
 /** 한 판이 끝난 화면 */
 export const Result = ({ title, best, missed = [], perfect, children }: { title: string; best?: string; missed?: string[]; perfect: boolean; children: ReactNode }) => (

@@ -101,6 +101,8 @@ export function Race({ best, onFinish }: GameProps) {
   const starts = (
     <div className="actions">
       <button type="button" className="main-button" onClick={() => start('8', true)}>8급 1분 달리기</button>
+      <button type="button" className="button" onClick={() => start('7', true)}>7급 1분 달리기</button>
+      <button type="button" className="button" onClick={() => start('6', true)}>6급 1분 달리기</button>
       <button type="button" className="button" onClick={() => start('all', true)}>모두 섞어 1분 달리기</button>
       <button type="button" className="button" onClick={() => start('8', false)}>시간 없이 {CALM}글자</button>
     </div>

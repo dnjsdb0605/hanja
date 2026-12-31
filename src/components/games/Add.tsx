@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { byChar, nameOf, quoted } from '../../data/scrolls.ts';
 import { makeSums, sameParts } from '../../utils/games.ts';
-import type { Sum } from '../../utils/games.ts';
+import type { Sum, SumScope } from '../../utils/games.ts';
 import { hush, speak } from '../../utils/speech.ts';
 import { Glyph } from '../Glyph.tsx';
 import { Ddorok } from '../pictures.tsx';
 import { Drops } from '../Quiz.tsx';
-import { Frame, Result, Title } from './Frame.tsx';
+import { Frame, Result, SumScopes, Title } from './Frame.tsx';
 import type { GameProps } from './Frame.tsx';
 
 /** 글자 더하기: 조각 글자를 골라 새 글자를 만들어요 */
@@ -32,8 +32,8 @@ export function Add({ best, onFinish }: GameProps) {
     if (made) next.current?.focus({ preventScroll: true });
   }, [made]);
 
-  const start = () => {
-    setSums(makeSums());
+  const start = (scope: SumScope) => {
+    setSums(makeSums(scope));
     setAt(0);
     setPicks([]);
     setMisses(0);
@@ -68,7 +68,7 @@ export function Add({ best, onFinish }: GameProps) {
         <Ddorok />
         <Title>글자 더하기</Title>
         <p>작은 글자를 더하면 새 글자가 돼요. 나무 목(木) 두 그루를 더하면 수풀 림(林)이 돼요! 글자의 모양을 더해 보는 놀이라서, 글자가 생긴 진짜 유래와는 다를 수 있어요.</p>
-        <button type="button" className="main-button" onClick={start}>시작해요</button>
+        <SumScopes onStart={start} />
       </Frame>
     );
   if (!s) {
@@ -76,7 +76,7 @@ export function Add({ best, onFinish }: GameProps) {
     return (
       <Frame top={<Drops marks={marks} total={sums.length} />}>
         <Result title={`글자 ${sums.length}개 가운데 ${n}개를 한 번에 만들었어요`} best={best ? `가장 잘한 기록은 ${best}개예요.` : undefined} perfect={n === sums.length} missed={sums.filter((_, i) => !marks[i]).map((x) => x.char)}>
-          <button type="button" className="main-button" onClick={start}>한 번 더</button>
+          <SumScopes onStart={start} />
         </Result>
       </Frame>
     );

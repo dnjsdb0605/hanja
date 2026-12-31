@@ -6,16 +6,20 @@ import type { Recipe } from '../data/games.ts';
 import { glyph } from '../data/strokes.ts';
 import { shuffle } from './deck.ts';
 
-/** 어떤 글자로 놀지: 8급 50글자, 7급 100글자, 모두(6급까지). 6급만 고르는 것은 글자가 더 모이면 더해요 */
-export type Scope = '8' | '7' | 'all';
+/** 어떤 글자로 놀지: 8급 50글자, 7급 100글자, 6급 150글자, 모두 */
+export type Scope = '8' | '7' | '6' | 'all';
 
 const OPEN = SCROLLS.filter((s) => s.ready);
 const POOL: Record<Scope, string[]> = {
   8: OPEN.filter((s) => level(s.id) === '8급').flatMap((s) => s.chars),
   7: OPEN.filter((s) => level(s.id) === '7급').flatMap((s) => s.chars),
+  6: OPEN.filter((s) => level(s.id) === '6급').flatMap((s) => s.chars),
   all: OPEN.flatMap((s) => s.chars),
 };
 export const pool = (scope: Scope): string[] => POOL[scope];
+/** 8급이나 7급을 고르면 6급 글자는 보기에도 내지 않아요 */
+const SIX = new Set(POOL[6]);
+const reach = (scope: Scope, c: string): boolean => scope === '6' || scope === 'all' || !SIX.has(c);
 
 /** 목록에서 앞에 나온 글자와 겹치지 않게 n개를 골라요 */
 function take<T>(list: T[], n: number, key: (x: T) => string): T[] {
@@ -36,7 +40,7 @@ export interface Spot {
 const SIZES = [3, 3, 3, 4, 4, 4, 4, 5, 5, 5];
 
 export function makeSpots(scope: Scope): Spot[] {
-  const both = LOOKALIKES.flatMap(([a, b]) => [[a, b], [b, a]]).filter(([a]) => POOL[scope].includes(a));
+  const both = LOOKALIKES.flatMap(([a, b]) => [[a, b], [b, a]]).filter(([a, b]) => POOL[scope].includes(a) && reach(scope, b));
   return take(both, SIZES.length, ([a]) => a).map(([answer, other], i) => ({
     answer, other, size: SIZES[i], place: Math.floor(Math.random() * SIZES[i] ** 2),
   }));
@@ -47,13 +51,19 @@ export interface Sum extends Recipe {
   /** 고를 수 있는 조각 여섯 개 */
   tiles: string[];
 }
-const PARTS = [...new Set(RECIPES.flatMap((r) => r.parts))];
+/** 8급은 더해서 만들 글자가 적어서 7급과 함께 내요. 글자나 조각에 6급이 있으면 6급 문제예요. */
+export type SumScope = Exclude<Scope, '8'>;
+export const recipesOf = (scope: SumScope): Recipe[] =>
+  RECIPES.filter((r) => scope === 'all' || [r.char, ...r.parts].some((c) => POOL[6].includes(c)) === (scope === '6'));
 
-export const makeSums = (): Sum[] =>
-  take(RECIPES, 8, (r) => r.char).map((r) => ({
+export function makeSums(scope: SumScope): Sum[] {
+  const list = recipesOf(scope);
+  const parts = [...new Set(list.flatMap((r) => r.parts))];
+  return take(list, 8, (r) => r.char).map((r) => ({
     ...r,
-    tiles: shuffle([...r.parts, ...shuffle(PARTS.filter((p) => !r.parts.includes(p) && p !== r.char)).slice(0, 6 - r.parts.length)]),
+    tiles: shuffle([...r.parts, ...shuffle(parts.filter((p) => !r.parts.includes(p) && p !== r.char)).slice(0, 6 - r.parts.length)]),
   }));
+}
 
 /** 고른 조각이 맞는지. 순서는 상관없어요. */
 export const sameParts = (a: string[], b: string[]): boolean => [...a].sort().join('') === [...b].sort().join('');
@@ -64,8 +74,15 @@ const WORDS: Word[] = [...new Map(HANJA.flatMap((h) => h.words)
   .filter((w) => [...w.hanja].length === 2 && [...w.hanja].every((c) => POOL.all.includes(c)))
   .map((w) => [w.hanja, w])).values()];
 const inScope = (list: Word[], scope: Scope): Word[] =>
-  list.filter((w) => (scope === '7' ? [...w.hanja].some((c) => POOL[7].includes(c)) : [...w.hanja].every((c) => POOL[scope].includes(c))));
-export const wordsOf = (scope: Scope): Word[] => inScope(WORDS, scope);
+  list.filter(({ hanja }) => {
+    const chars = [...hanja];
+    // 7급과 6급은 그 급수 글자가 하나라도 들어간 낱말이에요. 아래 급수 글자와 섞여도 돼요.
+    return chars.every((c) => (scope === '8' ? POOL[8].includes(c) : reach(scope, c))) && (scope === 'all' || chars.some((c) => POOL[scope].includes(c)));
+  });
+/** 급수마다 한 번만 골라 두고 다시 써요 */
+const byScope = (list: Word[]): Record<Scope, Word[]> => ({ 8: inScope(list, '8'), 7: inScope(list, '7'), 6: inScope(list, '6'), all: list });
+const WORDS_IN = byScope(WORDS);
+export const wordsOf = (scope: Scope): Word[] => WORDS_IN[scope];
 
 export interface Board { words: Word[]; tiles: string[] }
 /** 낱말 여섯 개와, 그 글자를 흩어 놓은 글자판 */
@@ -76,9 +93,10 @@ export function makeBoard(scope: Scope): Board {
 
 // ── 낱말 잇기 ──
 const LINKS: Word[] = [...WORDS, ...CHAIN_WORDS.map(([hanja, ko, means]) => ({ hanja, ko, means }))];
-export const linksOf = (scope: Scope): Word[] => inScope(LINKS, scope);
-export const headOf = (w: Word): string => [...w.hanja][0];
-export const tailOf = (w: Word): string => [...w.hanja][1];
+const LINKS_IN = byScope(LINKS);
+export const linksOf = (scope: Scope): Word[] => LINKS_IN[scope];
+export const headOf = (w: Word): string => w.hanja[0];
+export const tailOf = (w: Word): string => w.hanja[1];
 
 export interface Link {
   answer: Word;
@@ -93,11 +111,13 @@ export const JOINS = 10;
 
 /** 낱말 열한 개가 끝까지 이어지는 길을 찾아요. 막히면 되돌아가요. 잇는 글자는 한 번씩만 나와요. */
 function path(words: Word[]): Word[] {
+  const from = new Map<string, Word[]>();
+  for (const w of words) from.set(headOf(w), [...(from.get(headOf(w)) ?? []), w]);
   const go = (way: Word[], used: string[]): Word[] | null => {
     if (way.length > JOINS) return way;
     const c = tailOf(way[way.length - 1]);
     if (used.includes(c)) return null;
-    for (const w of shuffle(words.filter((x) => headOf(x) === c && !way.includes(x)))) {
+    for (const w of shuffle((from.get(c) ?? []).filter((x) => !way.includes(x)))) {
       const found = go([...way, w], [...used, c]);
       if (found) return found;
     }
@@ -117,8 +137,9 @@ export function makeChain(scope: Scope): Chain {
     const c = headOf(answer);
     const rest = shuffle(words.filter((w) => headOf(w) !== c && w.ko !== answer.ko && !way.includes(w)));
     // 소리가 같은 글자(校와 敎), 닮은 글자나 그 글자로 끝나는 낱말을 하나씩 섞어서 잘 살펴보게 해요
+    const twins = LOOKALIKES.filter((p) => p.includes(c)).flat();
     const same = rest.filter((w) => byChar(headOf(w)).eum === byChar(c).eum).slice(0, 1);
-    const like = rest.filter((w) => tailOf(w) === c || LOOKALIKES.some((p) => p.includes(c) && p.includes(headOf(w)))).slice(0, 1);
+    const like = rest.filter((w) => tailOf(w) === c || twins.includes(headOf(w))).slice(0, 1);
     const choices = [answer];
     for (const w of [...same, ...like, ...rest]) {
       if (choices.length < 4 && choices.every((x) => headOf(x) !== headOf(w) && x.ko !== w.ko)) choices.push(w);
@@ -147,7 +168,7 @@ export interface Duel { answer: string; choices: string[] }
 export const makeDuel = (scope: Scope): Duel[] =>
   shuffle(POOL[scope]).slice(0, 10).map((answer) => {
     // 닮은 글자가 있으면 하나를 보기에 넣어서 끝까지 살펴보게 해요
-    const like = shuffle(LOOKALIKES.filter((p) => p.includes(answer)).map(([a, b]) => (a === answer ? b : a))).slice(0, 1);
+    const like = shuffle(LOOKALIKES.filter((p) => p.includes(answer)).map(([a, b]) => (a === answer ? b : a)).filter((c) => reach(scope, c))).slice(0, 1);
     const rest = shuffle(POOL[scope].filter((c) => c !== answer && !like.includes(c)));
     return { answer, choices: shuffle([answer, ...like, ...rest].slice(0, 4)) };
   });
