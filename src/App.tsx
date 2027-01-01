@@ -48,7 +48,7 @@ export default function App() {
           ) : <p className="loading" role="status">두루마리를 펼치고 있어요…</p>}
       </main>
       <footer>
-        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 로그인하면 다른 기기에서도 이어서 해요.'} · <a href="#/story">이야기 다시 보기</a></p>
+        <p>{user ? '기록은 내 계정에 저장돼요.' : '기록은 이 기기에만 저장돼요. 만 14세부터는 로그인해서 다른 기기에서도 이어 할 수 있어요.'} · <a href="#/story">이야기 다시 보기</a></p>
         <p>획순 자료 <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="./ARPHICPL.TXT">사용 조건</a>) · 만든 사람 <a href="https://www.1you.kr/">1you</a></p>
       </footer>
     </div>
